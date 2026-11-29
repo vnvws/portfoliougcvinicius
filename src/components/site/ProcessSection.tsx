@@ -1,5 +1,5 @@
 import React from "react";
-import { Check } from "lucide-react";
+import { EditorialTitle } from "./EditorialTitle";
 import { Reveal } from "./Reveal";
 
 interface Step {
@@ -54,15 +54,13 @@ const steps: Step[] = [
 
 export default function ProcessSection() {
   return (
-    <section className="pt-10 pb-6 px-[clamp(16px,4vw,48px)] bg-bone relative overflow-hidden md:px-[clamp(16px,4vw,48px)] max-[767px]:px-4">
+    <section className="editorial-process pt-10 pb-6 px-[clamp(16px,4vw,48px)] bg-bone relative overflow-hidden md:px-[clamp(16px,4vw,48px)] max-[767px]:px-4">
       <div className="mx-auto w-full max-w-[1240px]">
         <Reveal>
-          <h2 className="text-[clamp(42px,6vw,72px)] font-black text-forest mb-[clamp(20px,3vw,32px)] text-center tracking-tighter leading-none">
-            Processo Criativo
-          </h2>
+          <EditorialTitle word="Criativo">Processo </EditorialTitle>
         </Reveal>
 
-        <div className="relative mx-auto max-w-4xl max-[767px]:max-w-none max-[767px]:w-full">
+        <div className="editorial-timeline relative mx-auto max-w-4xl max-[767px]:max-w-none max-[767px]:w-full">
           {/* Vertical line connector */}
           <div className="absolute left-[19px] top-[10px] bottom-[10px] w-[2px] bg-forest/10 sm:left-1/2 sm:-ml-[1px] max-[767px]:left-[21px]" />
 
@@ -76,13 +74,13 @@ export default function ProcessSection() {
                   className={`relative flex flex-col sm:flex-row items-start ${isEven ? 'sm:flex-row-reverse' : ''}`}
                 >
                   {/* Step Marker */}
-                  <div className="absolute left-0 sm:left-1/2 top-0 flex h-10 w-10 max-[767px]:h-11 max-[767px]:w-11 -translate-x-0 sm:-translate-x-1/2 items-center justify-center rounded-full border-2 border-forest bg-bone z-10 transition-colors group">
-                    <Check size={16} className="text-forest sm:group-hover:text-neon transition-colors max-[767px]:w-[18px] max-[767px]:h-[18px]" strokeWidth={3} />
+                  <div className="editorial-step-marker absolute left-0 sm:left-1/2 top-0 flex h-10 w-10 max-[767px]:h-11 max-[767px]:w-11 -translate-x-0 sm:-translate-x-1/2 items-center justify-center rounded-full border-2 border-forest bg-bone z-10 transition-colors group">
+                    <span>{step.number}</span>
                   </div>
 
                   {/* Content Container */}
                   <div className={`w-full sm:w-[45%] pl-14 max-[767px]:pl-16 sm:pl-0 ${isEven ? 'sm:pl-12 text-left' : 'sm:pr-12 sm:text-right'}`}>
-                    <div className="flex flex-col">
+                    <div className="editorial-step-card flex flex-col">
                       <div className={`flex items-baseline gap-3 mb-2 max-[767px]:mb-3 ${isEven ? 'justify-start' : 'justify-start sm:justify-end'}`}>
                         <span className="text-[clamp(10px,1.5vw,12px)] font-bold tracking-[0.2em] text-forest/30 tabular-nums max-[767px]:text-[14px] max-[767px]:tracking-[0.1em]">
                           {step.number}

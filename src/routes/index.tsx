@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { EditorialTitle } from "@/components/site/EditorialTitle";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState, useEffect, useRef, memo } from "react";
 import { Play, Instagram, Mail, ArrowUpRight, ChevronRight, BarChart3, Target, Share2, TrendingUp, Video, PlayCircle, MessageCircle, X } from "lucide-react";
@@ -51,13 +53,12 @@ export const Route = createFileRoute("/")({
         content: "Transforme sua marca com conteúdo UGC autêntico criado por um especialista. Vídeos verticais que geram conexão e vendas.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://portfoliougcvinicius.lovable.app/og-image.png" },
       { property: "og:url", content: "https://portfoliougcvinicius.lovable.app" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vinícius Araújo | UGC Creator Masculino" },
       { name: "twitter:description", content: "Conteúdo UGC autêntico que converte. O criador ideal para sua campanha de tráfego pago ou orgânico." },
-      { name: "twitter:image", content: "https://portfoliougcvinicius.lovable.app/og-image.png" },
     ],
+    links: [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }],
   }),
   component: Index,
 });
@@ -74,23 +75,23 @@ function Index() {
   };
 
   return (
-    <>
+    <div className="home-editorial">
       <NeonCursor />
-      <FixedScale>
-        <main className="relative w-full overflow-hidden bg-bone font-display text-ink">
+      <FixedScale responsive>
+        <main className="editorial-main relative w-full font-display text-ink">
           {/* Top Navigation Bar - Static in Header */}
-          <nav className="w-full bg-[#252525] py-2.5">
+          <nav aria-label="Atalhos de nichos" className="editorial-top-nav">
             <div className="mx-auto flex w-full max-w-[1240px] items-center justify-center px-12">
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                 {niches.map((niche) => (
-                  <button
+                  <Button
                     key={niche.id}
                     onClick={() => scrollToPortfolio(niche.id)}
                     aria-label={`Ver nicho ${niche.title}`}
-                    className="font-display text-[10px] max-[767px]:text-[13px] font-bold tracking-[0.08em] text-[#7dff00] uppercase transition-all hover:opacity-70 active:scale-95 focus-visible:outline-2 focus-visible:outline-neon focus-visible:outline-offset-4 cursor-none whitespace-nowrap"
+                    className="font-display text-[10px] max-[767px]:text-[13px] font-bold tracking-[0.08em] text-neon uppercase transition-all hover:opacity-70 active:scale-95 focus-visible:outline-2 focus-visible:outline-neon focus-visible:outline-offset-4 cursor-none whitespace-nowrap"
                   >
                     {niche.title}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -98,7 +99,7 @@ function Index() {
 
           <Hero />
           
-          <section className="relative mt-4 sm:mt-0 mb-12 sm:mb-6 overflow-hidden">
+          <section className="editorial-brands relative overflow-hidden">
             <div className="mx-auto w-[1240px] px-12">
               <div className="flex items-center gap-4">
                 <div className="h-[1px] flex-1 bg-forest/10" />
@@ -111,17 +112,17 @@ function Index() {
             <BrandMarquee />
           </section>
 
-          <div className="pt-12 sm:pt-4">
+          <div className="editorial-about-band">
             <About />
           </div>
           
           <EngagementSection />
 
           {/* Portfolio Section - Tabbed for Maximum Performance */}
-          <section id="portfolio" className="mx-auto w-[1240px] pt-12 pb-16">
+          <section id="portfolio" className="editorial-portfolio mx-auto w-[1240px] pt-12 pb-16">
             <div className="mb-8 flex flex-col items-center">
               <span className="text-[11px] max-[767px]:text-[14px] font-bold tracking-[0.4em] text-forest/40 uppercase mb-4">Portfólio</span>
-              <div className="h-[1px] w-24 bg-neon" />
+              <EditorialTitle word="gravei">o que eu já </EditorialTitle>
             </div>
 
             <div className="mb-12">
@@ -174,7 +175,7 @@ function Index() {
       </FixedScale>
       <BackToTop />
       <ExitPopup />
-    </>
+    </div>
   );
 }
 
@@ -209,12 +210,12 @@ const PortfolioGridInner = memo(function PortfolioGridInner({ niche, index }: { 
       
       {hasMore && (
         <div className="flex justify-center pb-12">
-          <button
+          <Button
             onClick={loadMore}
             className="group relative inline-flex items-center justify-center rounded-full border border-forest/20 bg-forest/5 px-10 py-4 text-[14px] max-[767px]:text-[16px] font-bold tracking-widest text-forest transition-all hover:bg-forest hover:text-white"
           >
             Carregar mais vídeos
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -269,24 +270,26 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
   };
 
   return (
-    <div className="relative w-full px-12 group/nav">
+    <div className="editorial-niche-nav relative w-full px-12 group/nav">
       {/* Left Indicator */}
       {showLeftArrow && (
         <>
           <div className="pointer-events-none absolute inset-y-0 left-12 z-20 w-24 bg-gradient-to-r from-bone via-bone/80 to-transparent transition-opacity duration-500" />
-          <button 
+          <Button
             onClick={() => scroll('left')}
             className="absolute left-[52px] top-1/2 z-30 -translate-y-1/2 text-forest/40 transition-all hover:text-neon hover:scale-110 active:scale-95"
             aria-label="Ver nichos anteriores"
           >
             <ChevronRight className="rotate-180" size={20} strokeWidth={2.5} />
-          </button>
+          </Button>
         </>
       )}
 
       {/* Main Scrollable Area */}
       <div 
         ref={scrollRef}
+        role="tablist"
+        aria-label="Nichos do portfólio"
         className="flex w-full items-center gap-x-10 overflow-x-auto overflow-y-hidden pb-4 scrollbar-none snap-x snap-mandatory touch-pan-x"
         style={{
           msOverflowStyle: 'none',
@@ -294,7 +297,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
         }}
       >
         {niches.map((niche) => (
-          <button
+          <Button
             key={niche.id}
             type="button"
             onMouseDown={(e) => e.preventDefault()}
@@ -315,7 +318,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
               />
             )}
             <div className="absolute inset-x-0 -bottom-1 h-[1px] w-0 bg-forest/10 transition-all duration-300 group-hover:w-full" />
-          </button>
+          </Button>
         ))}
       </div>
       
@@ -323,7 +326,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
       {showRightArrow && (
         <>
           <div className="pointer-events-none absolute inset-y-0 right-12 z-20 w-24 bg-gradient-to-l from-bone via-bone/80 to-transparent transition-opacity duration-500" />
-          <button 
+          <Button
             onClick={() => scroll('right')}
             className="absolute right-[52px] top-1/2 z-30 -translate-y-1/2 text-forest/40 transition-all hover:text-neon hover:scale-110 active:scale-95"
             aria-label="Ver mais nichos"
@@ -333,7 +336,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
               size={20} 
               strokeWidth={2.5} 
             />
-          </button>
+          </Button>
         </>
       )}
     </div>
@@ -349,7 +352,7 @@ function Hero() {
   }, [setActiveVideoSrc]);
 
   return (
-    <section className="relative mx-auto w-[1240px] pt-4 pb-20 sm:pb-8">
+    <section className="editorial-hero relative mx-auto w-[1240px] pt-4 pb-20 sm:pb-8">
       <div className="relative flex items-center justify-between gap-14 px-12">
         <div className="relative z-10 flex-1 flex flex-col items-start text-left">
           <Reveal>
@@ -362,7 +365,7 @@ function Hero() {
             <h1 className="mt-4 font-display text-[clamp(64px,10vw,120px)] leading-[0.85] font-black tracking-[-0.05em] text-ink uppercase">
               Vinícius
               <br />
-              <span className="text-[#7dff00]">Araújo</span>
+              <span className="editorial-highlight editorial-serif">Araújo</span>
             </h1>
           </Reveal>
 
@@ -419,14 +422,14 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={400}>
-            <div className="mt-14 flex items-center gap-10">
+            <div className="editorial-hero-actions mt-14 flex items-center gap-10">
               <div className="flex items-center gap-4">
                 <a
                   href="https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app_absent=0"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Falar comigo pelo WhatsApp"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-[#7dff00] hover:text-[#252525] hover:-translate-y-1 active:scale-90 touch-manipulation"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
                 >
                   <MessageCircle size={22} />
                 </a>
@@ -435,7 +438,7 @@ function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ver meu Instagram"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-[#7dff00] hover:text-[#252525] hover:-translate-y-1 active:scale-90 touch-manipulation"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
                 >
                   <Instagram size={22} />
                 </a>
@@ -444,7 +447,7 @@ function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ver meu TikTok"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-[#7dff00] hover:text-[#252525] hover:-translate-y-1 active:scale-90 touch-manipulation"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
                 >
                   <svg 
                     viewBox="0 0 24 24" 
@@ -461,7 +464,7 @@ function Hero() {
                 <a
                   href="mailto:comercial.viniciusugc@gmail.com"
                   aria-label="Enviar um e-mail"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-[#7dff00] hover:text-[#252525] hover:-translate-y-1 active:scale-90 touch-manipulation"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
                 >
                   <Mail size={22} />
                 </a>
@@ -469,7 +472,7 @@ function Hero() {
 
               <a
                 href="#portfolio"
-                className="group relative flex items-center gap-2 font-display text-[18px] max-[767px]:text-[21px] font-black tracking-widest text-forest transition-all duration-300 hover:opacity-70 active:scale-95"
+                className="editorial-primary group relative flex items-center gap-2 font-display text-[18px] max-[767px]:text-[21px] font-black tracking-widest text-forest transition-all duration-300 hover:opacity-70 active:scale-95"
               >
                 <span>VER PORTFÓLIO</span>
                 <ChevronRight size={22} className="transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -479,13 +482,13 @@ function Hero() {
           </Reveal>
         </div>
 
-        <div className="relative w-[340px] shrink-0">
+        <div className="editorial-hero-photo relative w-[340px] shrink-0">
           <div
             className="relative overflow-hidden rounded-[22px] bg-ink shadow-2xl"
             style={{
               aspectRatio: "9 / 16",
-              border: "2px solid var(--color-neon)",
-              transform: "rotate(3deg)",
+              border: "6px solid var(--color-ink)",
+              transform: "rotate(-3deg)",
             }}
           >
             <img 
@@ -497,7 +500,8 @@ function Hero() {
               className="absolute inset-0 h-full w-full object-cover"
             />
             
-            <div className="absolute inset-x-4 top-2 flex items-center gap-1.5 z-10">
+            <span className="editorial-recording">● gravando</span>
+            <div className="editorial-story-bars absolute inset-x-4 top-2 flex items-center gap-1.5 z-10">
               <span
                 className="h-1 flex-1 rounded-full"
                 style={{ background: "var(--color-neon)" }}
@@ -511,6 +515,7 @@ function Hero() {
             style={{ backgroundColor: "var(--color-ink)", color: "var(--color-neon)" }}
           >
             UGC CREATOR MASCULINO
+            <svg aria-hidden="true" className="editorial-hand-arrow" viewBox="0 0 48 48" fill="none"><path d="M5 6C30 1 40 17 29 39M22 31L29 40L39 33" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
         </div>
       </div>
@@ -536,9 +541,7 @@ function About() {
           />
         </Reveal>
         <Reveal delay={140} className="col-span-6 col-start-7 pt-6">
-          <h2 className="font-display text-[clamp(42px,6vw,72px)] font-black tracking-[-0.04em] text-forest leading-none">
-            Me conheça
-          </h2>
+          <EditorialTitle word="conheça">Me </EditorialTitle>
           <div className="mt-4 space-y-4 text-[16px] max-[767px]:text-[19px] leading-[1.6] text-forest whitespace-pre-line">
             <p>
               {"Sou o Vinícius, UGC creator formado pela vida.\n\nJá tentei várias formas de ganhar dinheiro na internet: vender\ntênis, tocar loja em marketplace, testar diferentes modelos.\nAntes disso, trabalhei no McDonald’s, tentei ser fotógrafo e\nexplorei caminhos criativos que não deram certo de primeira.\nTudo isso virou bagagem. Hoje sou detalhista com meus\nconteúdos, tenho senso estético apurado e foco total em\ncriar vídeos naturais, que parecem reais porque são.\n\nFora do trabalho, curto viajar, conhecer lugares novos, fazer\natividades ao ar livre e manter a rotina de treino. Esse lifestyle\naparece nos meus conteúdos de forma orgânica.\n\n Eu não vendo produto, eu mostro experiência real. E é isso\nque gera conexão de verdade com o público e com as marcas."}
@@ -598,12 +601,10 @@ function EngagementSection() {
   ];
 
   return (
-    <section className="mx-auto w-[1240px] pt-12 pb-20">
+    <section className="editorial-engagement mx-auto w-[1240px] pt-12 pb-20">
       <div className="mb-12 flex flex-col items-center">
         <Reveal>
-          <h2 className="font-display text-[clamp(32px,5vw,48px)] font-black tracking-[-0.04em] text-forest text-center leading-[1.1]">
-            Mais engajamento e mais conversão
-          </h2>
+          <EditorialTitle word="conversão">Mais engajamento e mais </EditorialTitle>
         </Reveal>
         <Reveal delay={100}>
           <div className="mt-4 h-[1px] w-24 bg-neon" />
@@ -616,7 +617,7 @@ function EngagementSection() {
             <Reveal key={video.url} delay={200 + idx * 100}>
               <div className="flex flex-col items-center">
                 <div 
-                  className="relative w-full overflow-hidden rounded-[22px] bg-ink shadow-2xl"
+                  className="editorial-phone relative w-full overflow-hidden rounded-[22px] bg-ink shadow-2xl"
                   style={{ 
                     aspectRatio: "9 / 16",
                     border: "1px solid rgba(125, 255, 0, 0.2)"
@@ -660,12 +661,10 @@ function FeedbackSection() {
   ];
 
   return (
-    <section className="pt-16 pb-0 overflow-hidden bg-bone">
+    <section className="editorial-feedbacks pt-16 pb-0 overflow-hidden bg-bone">
       <div className="mx-auto w-[1240px] mb-4">
         <Reveal>
-          <h2 className="font-display text-[clamp(42px,6vw,72px)] font-black tracking-[-0.04em] text-forest leading-none">
-            Feedbacks
-          </h2>
+          <EditorialTitle word="Feedbacks" />
         </Reveal>
       </div>
       
@@ -700,7 +699,7 @@ function FeedbackSection() {
 function FeedbackCard({ src, index }: { src: string; index: number }) {
   return (
     <div 
-      className="relative w-[360px] flex-shrink-0 overflow-hidden rounded-[22px] bg-white p-4"
+      className="editorial-feedback-card relative w-[360px] flex-shrink-0 overflow-hidden rounded-[22px] bg-white p-4"
       style={{
         border: "1px solid color-mix(in oklab, var(--color-forest) 20%, transparent)",
       }}
@@ -728,18 +727,18 @@ function ExitPopup() {
     }
   }, [inView, hasShown]);
 
-  if (!isOpen) return <div ref={ref} className="h-1 w-full" />;
+  if (!isOpen) return <div ref={ref} className="editorial-exit-trigger h-1 w-full" />;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/60 p-6 backdrop-blur-sm animate-in fade-in duration-300">
-      <div className="relative w-full max-w-[500px] overflow-hidden rounded-[32px] border border-forest/10 bg-white p-12 shadow-2xl animate-in zoom-in-95 duration-300">
-        <button 
+    <div className="editorial-popup-overlay fixed inset-0 z-[100] flex items-center justify-center bg-ink/60 p-6 animate-in fade-in duration-300">
+      <div className="editorial-popup relative w-full max-w-[500px] overflow-hidden rounded-[32px] border border-forest/10 bg-white p-12 shadow-2xl animate-in zoom-in-95 duration-300">
+        <Button
           onClick={() => setIsOpen(false)}
           className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full bg-forest/5 text-forest transition-all hover:bg-neon hover:text-ink"
           aria-label="Fechar popup"
         >
           <X size={20} />
-        </button>
+        </Button>
 
         <div className="flex flex-col items-center text-center">
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-forest/5 text-neon">
@@ -747,7 +746,7 @@ function ExitPopup() {
           </div>
           
           <h2 className="mb-4 font-display text-[clamp(28px,4vw,32px)] font-black leading-tight text-forest">
-            Vamos decolar <span className="text-neon">sua marca?</span>
+            Vamos decolar <span className="editorial-highlight editorial-serif">sua marca?</span>
           </h2>
           
           <p className="mb-10 text-[16px] max-[767px]:text-[17px] leading-relaxed text-forest/70">
@@ -758,21 +757,21 @@ function ExitPopup() {
             href="https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app_absent=0"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex w-full items-center justify-center gap-3 rounded-2xl bg-neon py-5 text-[14px] max-[767px]:text-[15px] font-bold tracking-[0.2em] text-ink transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="editorial-primary group relative flex w-full items-center justify-center gap-3 rounded-2xl bg-neon py-5 text-[14px] max-[767px]:text-[15px] font-bold tracking-[0.2em] text-ink transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{
-              boxShadow: "0 4px 0 0 oklch(0.75 0.25 135)"
+              boxShadow: "var(--shadow-home-hard)"
             }}
           >
             SOLICITAR PROPOSTA
             <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
           
-          <button 
+          <Button
             onClick={() => setIsOpen(false)}
             className="mt-6 text-[12px] max-[767px]:text-[13px] font-bold tracking-widest text-forest/40 uppercase transition-colors hover:text-forest"
           >
             TALVEZ DEPOIS
-          </button>
+          </Button>
         </div>
       </div>
     </div>

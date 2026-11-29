@@ -1,4 +1,5 @@
 import React from "react";
+import { EditorialTitle } from "./EditorialTitle";
 import { Reveal } from "./Reveal";
 
 interface InvestmentItem {
@@ -7,7 +8,7 @@ interface InvestmentItem {
 }
 
 const InvestmentTable = ({ title, items, note }: { title: string; items: InvestmentItem[]; note?: string }) => (
-  <div className="flex flex-col h-full">
+  <div className="editorial-price-table flex flex-col h-full">
     <h3 className="text-[clamp(13px,1.6vw,26px)] font-black text-forest tracking-tight leading-none text-center mb-[clamp(20px,3.5vw,52px)] max-[767px]:text-[15px] max-[767px]:mb-6">
       {title}
     </h3>
@@ -16,7 +17,7 @@ const InvestmentTable = ({ title, items, note }: { title: string; items: Investm
       {items.map((item, idx) => (
         <div
           key={idx}
-          className={`flex items-baseline justify-between gap-2 rounded-lg px-[clamp(8px,1.2vw,20px)] py-[clamp(10px,1.1vw,17px)] max-[767px]:px-2 max-[767px]:py-3 ${
+          className={`editorial-price-row flex items-baseline justify-between gap-2 rounded-lg px-[clamp(8px,1.2vw,20px)] py-[clamp(10px,1.1vw,17px)] max-[767px]:px-2 max-[767px]:py-3 ${
             idx % 2 === 0 ? "bg-forest/[0.035]" : "bg-transparent"
           }`}
         >
@@ -71,13 +72,11 @@ export default function InvestmentSection() {
   };
 
   return (
-    <section className="pt-[clamp(48px,7vw,120px)] pb-[clamp(80px,10vw,160px)] bg-bone overflow-hidden">
+    <section className="editorial-investments pt-[clamp(48px,7vw,120px)] pb-[clamp(80px,10vw,160px)] bg-bone overflow-hidden">
       <div className="mx-auto w-full max-w-[1340px] px-[clamp(12px,4vw,72px)] max-[767px]:px-3">
         <Reveal>
           <div className="text-center mb-[clamp(40px,7vw,110px)] max-[767px]:mb-8">
-            <h2 className="text-[clamp(44px,6.5vw,88px)] font-black text-forest tracking-tighter leading-[0.95]">
-              Investimentos
-            </h2>
+            <EditorialTitle word="Investimentos" />
             <div className="mx-auto mt-[clamp(14px,2vw,28px)] h-[1px] w-[clamp(60px,10vw,160px)] bg-forest/20" />
           </div>
         </Reveal>

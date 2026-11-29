@@ -18,7 +18,7 @@ export const useVideoControl = () => {
  * composition at 1440px and is only scaled down proportionally on smaller
  * screens. No reflow, no breakpoints.
  */
-export function FixedScale({ children }: { children: ReactNode }) {
+export function FixedScale({ children, responsive = false }: { children: ReactNode; responsive?: boolean }) {
   const inner = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [scaledHeight, setScaledHeight] = useState<string | number>("auto");
@@ -32,6 +32,7 @@ export function FixedScale({ children }: { children: ReactNode }) {
   }), [activeVideoSrc]);
 
   useLayoutEffect(() => {
+    if (responsive) return;
     let rafId: number | null = null;
     let lastWidth = 0;
     let lastHeight = 0;
@@ -102,7 +103,11 @@ export function FixedScale({ children }: { children: ReactNode }) {
       window.visualViewport?.removeEventListener("resize", handleVisualViewportChange);
       ro.disconnect();
     };
-  }, []);
+  }, [responsive]);
+
+  if (responsive) {
+    return <VideoControlContext.Provider value={contextValue}>{children}</VideoControlContext.Provider>;
+  }
 
   return (
     <VideoControlContext.Provider value={contextValue}>

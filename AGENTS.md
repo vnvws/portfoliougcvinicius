@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 
 - Keep link-in-bio styling scoped to its own tokens and `.links-editorial` selectors, and load its fonts in the leaf route head; this prevents changes leaking into the main portfolio.
+- Scope portfolio presentation to `.home-editorial` and its tokens, with fonts loaded by the home leaf head, so /links stays unchanged.
+- Use FixedScale's responsive presentation mode for the editorial home while retaining its shared single-active-video provider; this preserves player coordination without scaling mobile text.
+- Use EditorialTitle for home section headings so italic highlights remain consistent without changing section content.

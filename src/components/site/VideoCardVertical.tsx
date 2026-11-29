@@ -32,12 +32,12 @@ export function VideoCardVertical({
   return (
     <figure
       data-cursor="link"
-      className="group w-full cursor-none"
+      className="editorial-video-card group w-full cursor-none"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
       <div
-        className="relative overflow-hidden rounded-[14px] bg-ink"
+        className="editorial-phone relative overflow-hidden rounded-[14px] bg-ink"
         style={{
           aspectRatio: "9 / 16",
           border: "1px solid color-mix(in oklab, var(--color-neon) 55%, transparent)",

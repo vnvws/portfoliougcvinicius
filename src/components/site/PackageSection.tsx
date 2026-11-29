@@ -1,4 +1,5 @@
 import React from "react";
+import { EditorialTitle } from "./EditorialTitle";
 import { Check, Star } from "lucide-react";
 import { Reveal } from "./Reveal";
 
@@ -21,7 +22,7 @@ const PackageCard = ({
 }) => (
   <Reveal delay={delay} className="flex-1 min-w-[360px]">
     <div
-      className={`group relative flex flex-col rounded-[42px] overflow-hidden transition-all duration-500 hover:-translate-y-2 ${
+      className={`editorial-package-card ${isBestValue ? "editorial-package-recommended" : ""} group relative flex flex-col rounded-[42px] overflow-hidden transition-all duration-500 hover:-translate-y-2 ${
         isBestValue 
           ? "bg-forest text-white ring-4 ring-neon/30" 
           : "bg-white border border-forest/10 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)]"
@@ -97,7 +98,7 @@ const PackageCard = ({
 
 export default function PackageSection() {
   return (
-    <section className="py-16 px-12 bg-bone relative overflow-hidden">
+    <section className="editorial-packages py-16 px-12 bg-bone relative overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 h-96 w-96 bg-neon/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 h-96 w-96 bg-forest/5 blur-[120px] rounded-full pointer-events-none" />
@@ -105,11 +106,9 @@ export default function PackageSection() {
       <div className="mx-auto w-[1240px] relative z-10">
         <Reveal>
           <div className="mb-4 text-center">
-            <span className="text-[11px] max-[767px]:text-[13px] font-black tracking-[0.4em] text-neon">ESCOLHA SEU PLANO</span>
+            <span className="editorial-eyebrow text-[11px] max-[767px]:text-[13px] font-black tracking-[0.4em] text-neon">ESCOLHA SEU PLANO</span>
           </div>
-          <h2 className="text-[72px] font-black text-forest mb-20 text-center tracking-tighter leading-none">
-            Pacotes de Conteúdo
-          </h2>
+          <EditorialTitle word="Conteúdo">Pacotes de </EditorialTitle>
         </Reveal>
 
         <div className="flex flex-wrap gap-10 justify-center items-stretch">

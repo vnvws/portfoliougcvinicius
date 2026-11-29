@@ -25,9 +25,9 @@ export default function ContactSection() {
   ];
 
   return (
-    <footer id="contato" className="bg-[#2f2f2f] py-16 max-[767px]:py-12">
+    <footer id="contato" className="editorial-footer bg-ink py-16 max-[767px]:py-12">
       <div className="mx-auto w-[1240px] max-w-full px-6 text-center">
-        <p className="font-display text-[14px] max-[767px]:text-[15px] font-bold tracking-[0.3em] text-[#7efe11] mb-8">
+        <p className="font-display text-[14px] max-[767px]:text-[15px] font-bold tracking-[0.3em] text-neon mb-8">
           ENTRAR EM CONTATO
         </p>
 
@@ -41,7 +41,7 @@ export default function ContactSection() {
                 target={social.href.startsWith("http") ? "_blank" : undefined}
                 rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={social.label}
-                className="group flex h-14 w-14 max-[767px]:h-12 max-[767px]:w-12 items-center justify-center rounded-full border border-[#7efe11]/30 text-[#7efe11] transition-all duration-300 hover:bg-[#7efe11] hover:text-[#252525] hover:border-[#7efe11] hover:scale-110"
+                className="group flex h-14 w-14 max-[767px]:h-12 max-[767px]:w-12 items-center justify-center rounded-full border border-neon/30 text-neon transition-all duration-300 hover:bg-neon hover:text-ink hover:border-neon hover:scale-110"
               >
                 <Icon size={26} className="max-[767px]:h-[22px] max-[767px]:w-[22px]" />
               </a>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
@@ -12,7 +13,7 @@ export function BackToTop() {
   }, []);
 
   return (
-    <button
+    <Button
       type="button"
       aria-label="Voltar ao topo"
       data-cursor="link"
@@ -29,6 +30,6 @@ export function BackToTop() {
       }}
     >
       <ArrowUp size={20} strokeWidth={2.4} />
-    </button>
+    </Button>
   );
 }
