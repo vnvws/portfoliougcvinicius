@@ -13,3 +13,4 @@
 - Scope portfolio presentation to `.home-editorial` and its tokens, with fonts loaded by the home leaf head, so /links stays unchanged.
 - Use FixedScale's responsive presentation mode for the editorial home while retaining its shared single-active-video provider; this preserves player coordination without scaling mobile text.
 - Use EditorialTitle for home section headings so italic highlights remain consistent without changing section content.
+- Keep investment totals and video quantities in the browser-safe investments module; derive per-video amounts from these values so mobile tabs and desktop cards cannot diverge.

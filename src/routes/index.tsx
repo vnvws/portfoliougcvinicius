@@ -355,27 +355,27 @@ function Hero() {
     <section className="editorial-hero relative mx-auto w-[1240px] pt-4 pb-20 sm:pb-8">
       <div className="relative flex items-center justify-between gap-14 px-12">
         <div className="relative z-10 flex-1 flex flex-col items-start text-left">
-          <Reveal>
+          <div>
             <span className="text-[12px] max-[767px]:text-[15px] font-semibold tracking-[0.34em] text-forest uppercase">
               UGC Creator Masculino · São Paulo, Brasil
             </span>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
+          <div>
             <h1 className="mt-4 font-display text-[clamp(64px,10vw,120px)] leading-[0.85] font-black tracking-[-0.05em] text-ink uppercase">
               Vinícius
               <br />
               <span className="editorial-highlight editorial-serif">Araújo</span>
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal delay={200}>
+          <div>
             <p className="mt-8 max-w-[540px] text-[18px] max-[767px]:text-[21px] leading-[1.6] text-ink/80 font-normal">
               Vídeos UGC com presença masculina para apresentar produtos e serviços de um jeito natural, direto e feito para social e ads.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={300} className="w-full">
+          <div className="w-full">
             <div className="mt-10 flex w-full max-w-[680px] items-start justify-between gap-6">
               <div className="flex items-start gap-3 flex-1 min-w-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
@@ -419,9 +419,9 @@ function Hero() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={400}>
+          <div>
             <div className="editorial-hero-actions mt-14 flex items-center gap-10">
               <div className="flex items-center gap-4">
                 <a
@@ -479,7 +479,7 @@ function Hero() {
                 <div className="absolute -bottom-1 left-0 h-[2px] w-full bg-forest/20 transition-all duration-300 group-hover:bg-forest group-hover:h-[3px]" />
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
 
         <div className="editorial-hero-photo relative w-[340px] shrink-0">
@@ -542,10 +542,11 @@ function About() {
         </Reveal>
         <Reveal delay={140} className="col-span-6 col-start-7 pt-6">
           <EditorialTitle word="conheça">Me </EditorialTitle>
-          <div className="mt-4 space-y-4 text-[16px] max-[767px]:text-[19px] leading-[1.6] text-forest whitespace-pre-line">
-            <p>
-              {"Sou o Vinícius, UGC creator formado pela vida.\n\nJá tentei várias formas de ganhar dinheiro na internet: vender\ntênis, tocar loja em marketplace, testar diferentes modelos.\nAntes disso, trabalhei no McDonald’s, tentei ser fotógrafo e\nexplorei caminhos criativos que não deram certo de primeira.\nTudo isso virou bagagem. Hoje sou detalhista com meus\nconteúdos, tenho senso estético apurado e foco total em\ncriar vídeos naturais, que parecem reais porque são.\n\nFora do trabalho, curto viajar, conhecer lugares novos, fazer\natividades ao ar livre e manter a rotina de treino. Esse lifestyle\naparece nos meus conteúdos de forma orgânica.\n\n Eu não vendo produto, eu mostro experiência real. E é isso\nque gera conexão de verdade com o público e com as marcas."}
-            </p>
+          <div className="editorial-about-copy mt-4 space-y-4">
+            <p>Sou o Vinícius, UGC creator formado pela vida.</p>
+            <p>Já tentei várias formas de ganhar dinheiro na internet: vender tênis, tocar loja em marketplace, testar diferentes modelos. Antes disso, trabalhei no McDonald’s, tentei ser fotógrafo e explorei caminhos criativos que não deram certo de primeira. Tudo isso virou bagagem. Hoje sou detalhista com meus conteúdos, tenho senso estético apurado e foco total em criar vídeos naturais, que parecem reais porque são.</p>
+            <p>Fora do trabalho, curto viajar, conhecer lugares novos, fazer atividades ao ar livre e manter a rotina de treino. Esse lifestyle aparece nos meus conteúdos de forma orgânica.</p>
+            <p>Eu não vendo produto, eu mostro experiência real. E é isso que gera conexão de verdade com o público e com as marcas.</p>
           </div>
         </Reveal>
       </div>
