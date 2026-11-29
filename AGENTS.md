@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep link-in-bio styling scoped to its own tokens and `.links-editorial` selectors, and load its fonts in the leaf route head; this prevents changes leaking into the main portfolio.

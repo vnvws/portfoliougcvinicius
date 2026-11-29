@@ -38,6 +38,70 @@ header,
   --color-bio-lime: #7dff00;
   --color-bio-ink: #252525;
   --color-bio-paper: #ffffff;
+
+  /* Editorial tokens used only by /links. */
+  --color-links-background: oklch(0.96680924 0.00541245 95.09979);
+  --color-links-dot: oklch(0.87183519 0.00956364 100.00350);
+  --color-links-ink: oklch(0.17763777 0 0);
+  --color-links-muted: oklch(0.52589993 0.00921153 106.71214);
+  --color-links-border: oklch(0.91493104 0.00812598 98.88740);
+  --color-links-lime: oklch(0.90095580 0.18183337 124.20046);
+  --color-links-paper: oklch(1 0 0);
+  --font-links-display: "Bricolage Grotesque", sans-serif;
+  --font-links-serif: "Instrument Serif", serif;
+  --font-links-mono: "JetBrains Mono", monospace;
+  --font-links-body: "Inter", sans-serif;
+  --font-links-hand: "Caveat", cursive;
+  --shadow-links-photo: 0 12px 24px -10px color-mix(in oklab, var(--color-links-ink) 24%, transparent);
+  --shadow-links-hard: 4px 4px 0 var(--color-links-ink);
+}
+
+.links-editorial {
+  background-image: radial-gradient(circle at 1px 1px, var(--color-links-dot) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  letter-spacing: 0;
+}
+
+.links-highlight {
+  background-image: linear-gradient(transparent 55%, var(--color-links-lime) 55%, var(--color-links-lime) 94%, transparent 94%);
+}
+
+.links-editorial .links-action {
+  height: auto;
+  justify-content: flex-start;
+  white-space: normal;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--color-links-border);
+  background: var(--color-links-paper);
+  color: var(--color-links-ink);
+  gap: 12px;
+  text-align: left;
+  box-shadow: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.links-editorial .links-action-featured {
+  border: 2px solid var(--color-links-ink);
+  border-radius: 22px;
+  background: var(--color-links-lime);
+}
+
+.links-editorial .links-action:focus-visible {
+  outline: 2px solid var(--color-links-ink);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .links-editorial .links-action:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-links-hard);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links-editorial .links-action { transition: none; }
+  .links-editorial .links-action:hover { transform: none; }
 }
 
 @utility grain {
