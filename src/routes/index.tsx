@@ -14,6 +14,7 @@ import { niches as rawNiches } from "@/components/site/niches";
 import type { Niche } from "@/components/site/niches";
 
 const niches: Niche[] = rawNiches;
+import { MobileNicheMenu } from "@/components/site/MobileNicheMenu";
 import { BackToTop } from "@/components/site/BackToTop";
 import mainCollageAsset from "@/assets/main-collage.png.asset.json";
 
@@ -79,6 +80,7 @@ function Index() {
       <NeonCursor />
       <FixedScale responsive>
         <main className="editorial-main relative w-full font-display text-ink">
+          <MobileNicheMenu items={niches} onSelect={scrollToPortfolio} />
           {/* Top Navigation Bar - Static in Header */}
           <nav aria-label="Atalhos de nichos" className="editorial-top-nav">
             <div className="mx-auto flex w-full max-w-[1240px] items-center justify-center px-12">
