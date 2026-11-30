@@ -18,7 +18,7 @@ import { BackToTop } from "@/components/site/BackToTop";
 import mainCollageAsset from "@/assets/main-collage.png.asset.json";
 
 import viniciusPhotoAsset from "@/assets/vinicius-photo.jpg.asset.json";
-import aboutCollageAsset from "@/assets/about-collage.png.asset.json";
+import aboutPhotoAsset from "@/assets/vinicius-dolomitas.jpg.asset.json";
 import feedback1 from "@/assets/feedbacks/1.png.asset.json";
 import feedback2 from "@/assets/feedbacks/2.png.asset.json";
 import feedback3 from "@/assets/feedbacks/3.png.asset.json";
@@ -290,7 +290,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
         ref={scrollRef}
         role="tablist"
         aria-label="Nichos do portfólio"
-        className="flex w-full items-center gap-x-10 overflow-x-auto overflow-y-hidden pb-4 scrollbar-none snap-x snap-mandatory touch-pan-x"
+        className="editorial-niche-tablist flex w-full items-center gap-x-10 overflow-x-auto overflow-y-hidden pb-4 scrollbar-none snap-x snap-mandatory touch-pan-x"
         style={{
           msOverflowStyle: 'none',
           scrollbarWidth: 'none',
@@ -525,28 +525,32 @@ function Hero() {
 
 function About() {
   return (
-    <section id="sobre" className="mx-auto w-[1240px] pb-12 sm:pb-8">
-      <div className="grid grid-cols-12 items-start gap-8">
-        <Reveal className="col-span-5">
-          <img
-            src={aboutCollageAsset.url}
-            alt="Vinícius Araújo UGC Content"
-            loading="lazy"
-            decoding="async"
-            className="w-full rounded-[18px] object-contain"
-            style={{
-              aspectRatio: "1 / 1",
-              border: "1px solid var(--color-neon)",
-            }}
-          />
+    <section id="sobre" className="mx-auto w-[1240px]">
+      <div className="editorial-about-grid">
+        <Reveal className="editorial-about-media">
+          <figure className="editorial-polaroid">
+            <span aria-hidden="true" className="editorial-tape" />
+            <img
+              src={aboutPhotoAsset.url}
+              alt="Vinícius Araújo no carro com montanhas ao fundo"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <p className="editorial-about-note" aria-hidden="true">
+            <svg viewBox="0 0 48 40" fill="none"><path d="M44 4C30 4 14 10 8 30M3 22L8 32L17 26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            eu, na estrada
+          </p>
         </Reveal>
-        <Reveal delay={140} className="col-span-6 col-start-7 pt-6">
-          <EditorialTitle word="conheça">Me </EditorialTitle>
-          <div className="editorial-about-copy mt-4 space-y-4">
+        <Reveal delay={140} className="editorial-about-text">
+          <span className="editorial-about-kicker">Quem está por trás</span>
+          <h2 className="editorial-title editorial-about-title">oi, eu sou o <span className="editorial-serif editorial-brush">Vinícius</span></h2>
+          <div className="editorial-about-copy">
             <p>Sou o Vinícius, UGC creator formado pela vida.</p>
             <p>Já tentei várias formas de ganhar dinheiro na internet: vender tênis, tocar loja em marketplace, testar diferentes modelos. Antes disso, trabalhei no McDonald’s, tentei ser fotógrafo e explorei caminhos criativos que não deram certo de primeira. Tudo isso virou bagagem. Hoje sou detalhista com meus conteúdos, tenho senso estético apurado e foco total em criar vídeos naturais, que parecem reais porque são.</p>
             <p>Fora do trabalho, curto viajar, conhecer lugares novos, fazer atividades ao ar livre e manter a rotina de treino. Esse lifestyle aparece nos meus conteúdos de forma orgânica.</p>
-            <p>Eu não vendo produto, eu mostro experiência real. E é isso que gera conexão de verdade com o público e com as marcas.</p>
+            <p className="editorial-about-strong">Eu não vendo produto, eu mostro experiência real.</p>
+            <p>E é isso que gera conexão de verdade com o público e com as marcas.</p>
           </div>
         </Reveal>
       </div>
