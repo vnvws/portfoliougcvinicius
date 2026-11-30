@@ -92,19 +92,12 @@ function LinksPage() {
             </span>
           </div>
 
-          <p className="mt-6 font-links-display text-[20px] font-extrabold leading-tight">
+          <h1 className="mt-6 font-links-display text-[20px] font-extrabold leading-tight">
             Vinícius Araújo
-          </p>
-          <h1 className="mt-4 font-links-display text-[44px] font-extrabold lowercase leading-[0.95]">
-            Rotina, viagens e vídeos que <span className="links-highlight font-links-serif font-normal italic">convertem</span>.
           </h1>
-          <p className="mt-5 font-links-body text-[13px] leading-relaxed text-links-muted">
-            <strong className="font-semibold text-links-ink">+200 marcas</strong>{" "}
-            atendidas como UGC Creator.
-          </p>
         </section>
 
-        <div className="relative mt-7 border-t border-links-border pt-5 pb-5">
+        <div className="relative mt-5 border-t border-links-border pt-5 pb-5">
           <p className="font-links-hand text-[24px] leading-tight">escolhe por onde começar</p>
           <svg aria-hidden="true" className="absolute right-5 top-4 h-12 w-12 text-links-ink" viewBox="0 0 48 48" fill="none">
             <path d="M5 6C30 1 40 17 29 39M22 31L29 40L39 33" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
