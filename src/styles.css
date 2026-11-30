@@ -978,7 +978,7 @@ iframe[src*="lovable.dev/badge"] {
 @media (max-width: 767px) { .home-editorial .editorial-cover img { object-position: 50% 30%; } .home-editorial .editorial-cover-name { bottom: 24%; } }
 @media (min-width: 768px) { .home-editorial .editorial-cover-name { bottom: 6%; } }
 /* Cover "araújo": same brush highlight as the about title, scaled to the cover size */
-.home-editorial .editorial-cover-last { position: relative; z-index: 0; padding: 0 .12em; background: none; border-radius: 0; transform: none; line-height: 1; text-shadow: 0 0 2px rgb(255 255 255 / .55), 0 0 1px rgb(255 255 255 / .7), 0 0 10px rgb(255 255 255 / .5), 0 0 26px rgb(255 255 255 / .35); }
+.home-editorial .editorial-cover-last { position: relative; z-index: 0; padding: 0 .12em; background: none; border-radius: 0; transform: none; line-height: 1; text-shadow: none; }
 .home-editorial .editorial-cover-last::before { content: ""; position: absolute; z-index: -1; left: -.04em; right: -.04em; bottom: .06em; height: .56em; background: #c5f25c; border-radius: 999px 40% 999px 50% / 60% 999px 50% 999px; transform: rotate(-1.5deg); }
 @media (min-width: 768px) { .home-editorial .editorial-cover img { object-position: 50% 70%; } .home-editorial .editorial-cover-name { bottom: 6%; } }
 @media (max-width: 767px) { .home-editorial .editorial-cover-name { bottom: 7%; font-size: clamp(36px, 11vw, 52px); } }
