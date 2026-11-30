@@ -6,7 +6,7 @@ import { Dialog, DialogPortal, DialogOverlay, DialogTitle, DialogDescription } f
 import { EditorialTitle } from "./EditorialTitle";
 import resultsAsset from "@/assets/print-resultados.png.asset.json";
 
-const PRINT_ALT = "Gerenciador de Anúncios da Meta: três anúncios UGC, 202 leads no site, custo médio de R$ 0,36 por lead e hook rate de 50,94%.";
+const PRINT_ALT = "Resultados de campanha UGC no Gerenciador de Anúncios da Meta";
 
 export function ResultsSection() {
   const [open, setOpen] = useState(false);

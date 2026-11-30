@@ -19,8 +19,9 @@ import { MobileNicheMenu } from "@/components/site/MobileNicheMenu";
 import { BackToTop } from "@/components/site/BackToTop";
 import mainCollageAsset from "@/assets/main-collage.png.asset.json";
 
-import heroCoverAsset from "@/assets/vinicius-capa.jpg.asset.json";
-import aboutPhotoAsset from "@/assets/vinicius-dolomitas.jpg.asset.json";
+import heroCoverAsset from "@/assets/vinicius-araujo-ugc-creator-masculino-sao-paulo.jpg.asset.json";
+import aboutPhotoAsset from "@/assets/vinicius-araujo-criador-de-conteudo-ugc-estrada.jpg.asset.json";
+import shareImageAsset from "@/assets/vinicius-araujo-ugc-creator-compartilhamento.jpg.asset.json";
 import feedback1 from "@/assets/feedbacks/1.png.asset.json";
 import feedback2 from "@/assets/feedbacks/2.png.asset.json";
 import feedback3 from "@/assets/feedbacks/3.png.asset.json";
@@ -39,28 +40,55 @@ const ProcessSection = lazy(() => import("@/components/site/ProcessSection"));
 
 
 
+const SITE_URL = "https://viniciusdearaujo.com.br";
+const HOME_URL = `${SITE_URL}/`;
+const HOME_TITLE = "Vinícius Araújo | UGC Creator Masculino em São Paulo";
+const HOME_DESCRIPTION =
+  "Vinícius Araújo é UGC Creator masculino em São Paulo. Vídeos de rotina, viagens e conteúdo que converte para marcas. +200 marcas atendidas. Veja portfólio e valores.";
+const HERO_IMAGE_URL = `${SITE_URL}${heroCoverAsset.url}`;
+const SHARE_IMAGE_URL = `${SITE_URL}${shareImageAsset.url}`;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vinícius Araújo | UGC Creator Masculino - Portfólio" },
-      {
-        name: "description",
-        content:
-          "Vinícius Araújo, UGC Creator masculino focado em alta conversão. Produção de vídeos reais para marcas: UGC, TikTok, Reels e Shorts nos nichos de tech, moda, apps e lifestyle.",
-      },
-      { name: "keywords", content: "UGC, UGC Creator, UGC Creator masculino, UGC creator homem, criador de conteúdo, vídeo marketing, marketing de influência, TikTok Ads, Reels Ads" },
-      { property: "og:title", content: "Vinícius Araújo | UGC Creator Masculino" },
-      {
-        property: "og:description",
-        content: "Transforme sua marca com conteúdo UGC autêntico criado por um especialista. Vídeos verticais que geram conexão e vendas.",
-      },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://portfoliougcvinicius.lovable.app" },
+      { property: "og:url", content: HOME_URL },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: SHARE_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Vinícius Araújo, UGC Creator masculino em São Paulo" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vinícius Araújo | UGC Creator Masculino" },
-      { name: "twitter:description", content: "Conteúdo UGC autêntico que converte. O criador ideal para sua campanha de tráfego pago ou orgânico." },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_DESCRIPTION },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
-    links: [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Vinícius Araújo",
+          jobTitle: "UGC Creator",
+          description: "UGC Creator masculino em São Paulo que cria vídeos autênticos de rotina, viagens e anúncios para marcas.",
+          url: HOME_URL,
+          image: HERO_IMAGE_URL,
+          address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
+          knowsAbout: ["UGC", "User Generated Content", "criação de conteúdo para marcas", "vídeos para anúncios"],
+          sameAs: ["https://www.instagram.com/_oviniciusaraujo/", "https://www.tiktok.com/@viniviews_"],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Vinícius Araújo | UGC Creator Masculino", url: HOME_URL }),
+      },
+    ],
+    links: [{ rel: "canonical", href: HOME_URL }, { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }],
   }),
   component: Index,
 });
@@ -360,7 +388,7 @@ function Hero() {
       <div className="editorial-cover">
         <img
           src={heroCoverAsset.url}
-          alt="Vinícius Araújo sorrindo, de boné preto, com prédios e plantas ao fundo"
+          alt="Vinícius Araújo, UGC Creator masculino em São Paulo"
           loading="eager"
           fetchPriority="high"
           decoding="async"
@@ -371,6 +399,7 @@ function Hero() {
           <span className="editorial-cover-first">vinícius</span> 
           <span className="editorial-cover-last editorial-brush editorial-serif">araújo</span>
         </h1>
+        <p className="sr-only">UGC Creator masculino em São Paulo</p>
       </div>
     </section>
   );
@@ -385,7 +414,9 @@ function About() {
             <span aria-hidden="true" className="editorial-tape" />
             <img
               src={aboutPhotoAsset.url}
-              alt="Vinícius Araújo no carro com montanhas ao fundo"
+              alt="Vinícius Araújo, criador de conteúdo UGC"
+              width={1500}
+              height={2000}
               loading="lazy"
               decoding="async"
             />
@@ -483,6 +514,7 @@ function EngagementSection() {
                 >
                   <InlineVideo 
                     youtubeUrl={video.url} 
+                    altText={`Vídeo UGC com mais de ${video.views} mil views no ${video.platform} por Vinícius Araújo`}
                   />
                 </div>
                 <div className="mt-4 text-center font-display uppercase">
@@ -565,7 +597,9 @@ function FeedbackCard({ src, index }: { src: string; index: number }) {
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${width} / ${height}` }}>
         <img
           src={src}
-          alt={`Feedback ${index + 1}`}
+          alt={`Feedback ${index + 1} de marca sobre vídeo UGC de Vinícius Araújo`}
+          width={1080}
+          height={864}
           loading="lazy"
           decoding="async"
           className="absolute max-w-none"

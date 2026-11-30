@@ -11,6 +11,7 @@ export function VideoCardHorizontal({
   youtubeUrl,
   poster,
   label,
+  altText,
 }: VideoItem) {
   const [hover, setHover] = useState(false);
   const hasMedia = Boolean(src || youtubeId || youtubeUrl);
@@ -40,6 +41,7 @@ export function VideoCardHorizontal({
             youtubeId={youtubeId}
             youtubeUrl={youtubeUrl}
             poster={poster}
+            altText={altText}
             iconSize={24}
             label={label || "16:9"}
           />

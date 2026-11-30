@@ -13,6 +13,8 @@ type Props = {
   previewOnHover?: boolean | undefined;
   iconSize?: number | undefined;
   label?: string | undefined;
+  /** Texto alternativo da capa do vídeo. */
+  altText?: string | undefined;
 };
 
 /**
@@ -30,6 +32,7 @@ export function InlineVideo({
   previewOnHover = false,
   iconSize = 20,
   label,
+  altText,
 }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -128,9 +131,11 @@ export function InlineVideo({
           {(youtubeThumbnail && !hasError) ? (
             <img 
               src={youtubeThumbnail}
-              alt={label || "Capa do vídeo"}
-              loading="eager"
-              fetchPriority="high"
+              alt={altText || "Vídeo UGC por Vinícius Araújo"}
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
               onError={(e) => {
                 const target = e.currentTarget;

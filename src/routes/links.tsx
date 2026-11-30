@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import viniciusAvatarAsset from "@/assets/vinicius-avatar.jpg.asset.json";
+import viniciusAvatarAsset from "@/assets/vinicius-araujo-criador-de-conteudo-ugc.jpg.asset.json";
+import shareImageAsset from "@/assets/vinicius-araujo-ugc-creator-compartilhamento.jpg.asset.json";
 
-const PAGE_TITLE = "Vinícius Araújo | UGC Creator Masculino";
+const PAGE_TITLE = "Links | Vinícius Araújo, UGC Creator Masculino";
 const PAGE_DESCRIPTION =
-  "Vinícius Araújo, UGC Creator masculino em São Paulo. Rotina, viagens e vídeos que convertem. +200 marcas atendidas. Portfólio, valores e contato.";
-const CANONICAL_URL = "https://portfolio.viniciusdearaujo.com.br/links";
+  "Portfólio, valores e contato do UGC Creator masculino Vinícius Araújo (São Paulo).";
+const CANONICAL_URL = "https://viniciusdearaujo.com.br/links";
+const SHARE_IMAGE_URL = `https://viniciusdearaujo.com.br${shareImageAsset.url}`;
 
 const WHATSAPP_URL =
   "https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app_absent=0";
@@ -25,7 +27,12 @@ export const Route = createFileRoute("/links")({
       { property: "og:description", content: PAGE_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: CANONICAL_URL },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: SHARE_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: PAGE_DESCRIPTION },
     ],
@@ -80,7 +87,7 @@ function LinksPage() {
             <div className="h-[132px] w-[132px] overflow-hidden rounded-full border-[3px] border-links-ink shadow-[0_0_0_4px_var(--color-links-lime)]">
               <img
                 src={viniciusAvatarAsset.url}
-                alt="Vinícius Araújo"
+                alt="Vinícius Araújo, criador de conteúdo UGC"
                 width={132}
                 height={132}
                 fetchPriority="high"
@@ -96,6 +103,7 @@ function LinksPage() {
           <h1 className="mt-6 font-links-display text-[20px] font-extrabold leading-tight">
             Vinícius Araújo
           </h1>
+          <p className="sr-only">UGC Creator masculino em São Paulo</p>
         </section>
 
         <div className="relative mt-5 border-t border-links-border pt-5 pb-5">

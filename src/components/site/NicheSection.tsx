@@ -14,9 +14,9 @@ export function NicheSection({ niche, index }: { niche: Niche; index: number }) 
         {niche.videos.map((video, i) => (
           <Reveal key={`${niche.id}-${i}-${video.src || video.youtubeId}`} delay={i * 50}>
             {isHorizontal ? (
-              <VideoCardHorizontal {...video} />
+              <VideoCardHorizontal {...video} altText={`Vídeo UGC de ${niche.title} por Vinícius Araújo`} />
             ) : (
-              <VideoCardVertical {...video} />
+              <VideoCardVertical {...video} altText={`Vídeo UGC de ${niche.title} por Vinícius Araújo`} />
             )}
           </Reveal>
         ))}

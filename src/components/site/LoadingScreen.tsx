@@ -73,9 +73,9 @@ export const LoadingScreen = () => {
               transition={{ delay: 0.1, duration: 0.4 }}
               className="text-center mb-8"
             >
-              <h1 className="text-ink font-display text-xl font-bold tracking-tight uppercase">
+              <p className="text-ink font-display text-xl font-bold tracking-tight uppercase">
                 Vinícius Araújo
-              </h1>
+              </p>
               <p className="text-ink/60 font-display text-[10px] tracking-[0.2em] uppercase mt-1">
                 Estúdio Criativo UGC
               </p>

@@ -15,6 +15,8 @@ export type VideoItem = {
   poster?: string;
   /** Label opcional para o player (ex: "9:16", "Clique"). */
   label?: string;
+  /** Texto alternativo da capa. */
+  altText?: string;
 };
 
 export function VideoCardVertical({
@@ -25,6 +27,7 @@ export function VideoCardVertical({
   youtubeUrl,
   poster,
   label,
+  altText,
 }: VideoItem) {
   const [hover, setHover] = useState(false);
   const hasMedia = Boolean(src || youtubeId || youtubeUrl);
@@ -54,6 +57,7 @@ export function VideoCardVertical({
             youtubeId={youtubeId}
             youtubeUrl={youtubeUrl}
             poster={poster}
+            altText={altText}
             iconSize={20}
             label={label || "9:16"}
           />
