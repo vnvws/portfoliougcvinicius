@@ -939,3 +939,7 @@ iframe[src*="lovable.dev/badge"] {
   .editorial-drawer-cta { margin-top: 24px; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #c5f25c; border: 2px solid #111; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 18px; color: #111; }
 }
 @media (max-width: 767px) { .home-editorial .editorial-main { padding-top: 60px; } }
+@media (max-width: 767px) {
+  .home-editorial .editorial-mobile-header { border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease, backdrop-filter 200ms ease; }
+  .home-editorial .editorial-mobile-header.is-scrolled { background: rgb(245 244 240 / .85); backdrop-filter: blur(12px); border-bottom-color: #e4e3dd; }
+}

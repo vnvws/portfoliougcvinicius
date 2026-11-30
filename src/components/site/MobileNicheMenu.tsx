@@ -7,7 +7,14 @@ const WHATSAPP = "https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app
 export function MobileNicheMenu({ items, onSelect }: { items: { id: string; title: string }[]; onSelect: (id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -25,7 +32,7 @@ export function MobileNicheMenu({ items, onSelect }: { items: { id: string; titl
 
   return (
     <>
-      <header className="editorial-mobile-header">
+      <header className={`editorial-mobile-header${scrolled ? " is-scrolled" : ""}`}>
         <span className="editorial-mobile-brand">vinícius araújo</span>
         <button type="button" className="editorial-menu-btn" aria-label="Abrir menu" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu size={20} strokeWidth={2} />
