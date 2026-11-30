@@ -15,18 +15,6 @@ const EMAIL_HREF = `mailto:${EMAIL}?subject=Proposta%20UGC`;
 const TIKTOK_URL = "https://www.tiktok.com/@viniviews_";
 const INSTAGRAM_URL = "https://www.instagram.com/_oviniciusaraujo/";
 
-const BRANDS = [
-  "Canva",
-  "Tinder",
-  "Sam's Club",
-  "BIC",
-  "Jack Link's",
-  "Wine",
-  "Open English",
-  "Omie",
-  "Rainha",
-];
-
 export const Route = createFileRoute("/links")({
   head: () => ({
     meta: [
@@ -146,20 +134,7 @@ function LinksPage() {
           </Button>
         </nav>
 
-        <section className="mt-8 border-t border-links-border pt-6">
-          <p className="font-links-mono text-[10px] font-medium uppercase text-links-muted">
-            MARCAS QUE JÁ CONFIARAM
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {BRANDS.map((brand) => (
-              <span key={brand} className="rounded-full border border-links-border bg-links-paper px-3 py-1.5 font-links-body text-[12px] font-medium leading-normal text-links-ink">
-                {brand}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <footer className="mt-7 border-t border-links-border pt-5 font-links-mono text-[10px] leading-relaxed text-links-muted">
+        <footer className="mt-6 border-t border-links-border pt-5 font-links-mono text-[10px] leading-relaxed text-links-muted">
           © Vinícius Araújo ·{" "}
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-links-ink hover:underline">
             @_oviniciusaraujo
