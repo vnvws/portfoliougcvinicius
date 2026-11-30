@@ -984,3 +984,10 @@ iframe[src*="lovable.dev/badge"] {
 .home-editorial .editorial-cover-last { background: #c5f25c; padding: 0.02em 0.12em 0.08em; border-radius: 6px; transform: rotate(-1deg); line-height: 1; }
 @media (min-width: 768px) { .home-editorial .editorial-cover img { object-position: 50% 70%; } .home-editorial .editorial-cover-name { bottom: 6%; } }
 @media (max-width: 767px) { .home-editorial .editorial-cover-name { bottom: 7%; font-size: clamp(36px, 11vw, 52px); } }
+/* Feedbacks: same dotted page background, compact cards */
+.home-editorial .editorial-feedbacks { background: transparent !important; border: 0 !important; padding: 40px 0 !important; }
+.home-editorial .editorial-feedbacks > div:first-child { margin-bottom: 20px !important; }
+.home-editorial .editorial-feedbacks .editorial-title { margin-bottom: 0; }
+.home-editorial .editorial-feedbacks .animate-marquee { align-items: flex-start; }
+.home-editorial .editorial-feedback-card { width: 300px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--color-home-border) !important; }
+@media (max-width: 767px) { .home-editorial .editorial-feedback-card { width: 80vw; } }

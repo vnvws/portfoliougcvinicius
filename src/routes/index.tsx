@@ -625,7 +625,7 @@ function FeedbackSection() {
   ];
 
   return (
-    <section className="editorial-feedbacks pt-16 pb-0 overflow-hidden bg-bone">
+    <section className="editorial-feedbacks overflow-hidden">
       <div className="mx-auto w-[1240px] mb-4">
         <Reveal>
           <EditorialTitle word="Feedbacks" />
@@ -660,21 +660,24 @@ function FeedbackSection() {
   );
 }
 
+// Feedback images are 1080x864 screenshots; crop to the text area (x 150-930, y 233-bottom).
+const FEEDBACK_CROP_BOTTOM = [690, 575, 673, 666, 673, 611, 594, 673, 705, 650];
+
 function FeedbackCard({ src, index }: { src: string; index: number }) {
+  const left = 150, top = 233, width = 780;
+  const height = (FEEDBACK_CROP_BOTTOM[index] ?? 700) - top;
   return (
-    <div 
-      className="editorial-feedback-card relative w-[360px] flex-shrink-0 overflow-hidden rounded-[22px] bg-white p-4"
-      style={{
-        border: "1px solid color-mix(in oklab, var(--color-forest) 20%, transparent)",
-      }}
-    >
-      <img 
-        src={src} 
-        alt={`Feedback ${index + 1}`}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-auto object-contain"
-      />
+    <div className="editorial-feedback-card relative flex-shrink-0 overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${width} / ${height}` }}>
+        <img
+          src={src}
+          alt={`Feedback ${index + 1}`}
+          loading="lazy"
+          decoding="async"
+          className="absolute max-w-none"
+          style={{ width: `${(1080 / width) * 100}%`, left: `-${(left / width) * 100}%`, top: `-${(top / height) * 100}%`, height: `${(864 / height) * 100}%` }}
+        />
+      </div>
     </div>
   );
 }
