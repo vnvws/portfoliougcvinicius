@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import viniciusPhotoAsset from "@/assets/vinicius-photo.jpg.asset.json";
+import viniciusAvatarAsset from "@/assets/vinicius-avatar.jpg.asset.json";
 
 const PAGE_TITLE = "Vinícius Araújo | UGC Creator Masculino";
 const PAGE_DESCRIPTION =
@@ -83,20 +83,23 @@ function LinksPage() {
     <div className="links-editorial min-h-dvh w-full bg-links-background font-links-body text-links-ink antialiased selection:bg-links-lime selection:text-links-ink">
       <main className="mx-auto flex w-full max-w-[440px] flex-col px-4 pt-10 pb-8">
         <section aria-label="Vinícius Araújo">
-          <p className="font-links-mono text-[10px] font-medium uppercase leading-relaxed text-links-muted">
+          <p className="text-center font-links-mono text-[10px] font-medium uppercase leading-relaxed text-links-muted">
             UGC CREATOR MASCULINO · SÃO PAULO
           </p>
 
-          <div className="relative mt-8 ml-1 h-[190px] w-[150px] rotate-[-3deg] rounded-[28px] border-[6px] border-links-ink bg-links-ink shadow-links-photo">
-            <img
-              src={viniciusPhotoAsset.url}
-              alt="Vinícius Araújo"
-              width={150}
-              height={190}
-              fetchPriority="high"
-              className="h-full w-full rounded-[21px] object-cover"
-            />
-            <span className="absolute top-2 left-2 rounded-full bg-links-ink px-2.5 py-1 font-links-mono text-[9px] text-links-paper">
+          <div className="relative mx-auto mt-5 w-[132px]">
+            <div className="h-[132px] w-[132px] overflow-hidden rounded-full border-[3px] border-links-ink shadow-[0_0_0_4px_var(--color-links-lime)]">
+              <img
+                src={viniciusAvatarAsset.url}
+                alt="Vinícius Araújo"
+                width={132}
+                height={132}
+                fetchPriority="high"
+                className="h-full w-full rounded-full object-cover"
+                style={{ objectPosition: "50% 35%" }}
+              />
+            </div>
+            <span className="absolute bottom-[-8px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-links-ink px-2.5 py-1 font-links-mono text-[9px] text-links-paper">
               ● gravando
             </span>
           </div>
