@@ -18,7 +18,7 @@ import { MobileNicheMenu } from "@/components/site/MobileNicheMenu";
 import { BackToTop } from "@/components/site/BackToTop";
 import mainCollageAsset from "@/assets/main-collage.png.asset.json";
 
-import viniciusPhotoAsset from "@/assets/vinicius-photo.jpg.asset.json";
+import heroCoverAsset from "@/assets/vinicius-capa.jpg.asset.json";
 import aboutPhotoAsset from "@/assets/vinicius-dolomitas.jpg.asset.json";
 import feedback1 from "@/assets/feedbacks/1.png.asset.json";
 import feedback2 from "@/assets/feedbacks/2.png.asset.json";
@@ -354,32 +354,30 @@ function Hero() {
   }, [setActiveVideoSrc]);
 
   return (
-    <section className="editorial-hero relative mx-auto w-[1240px] pt-4 pb-20 sm:pb-8">
-      <div className="relative flex items-center justify-between gap-14 px-12">
-        <div className="relative z-10 flex-1 flex flex-col items-start text-left">
-          <div>
-            <span className="text-[12px] max-[767px]:text-[15px] font-semibold tracking-[0.34em] text-forest uppercase">
-              UGC Creator Masculino · São Paulo, Brasil
-            </span>
-          </div>
-
-          <div>
-            <h1 className="mt-4 font-display text-[clamp(64px,10vw,120px)] leading-[0.85] font-black tracking-[-0.05em] text-ink uppercase">
-              Vinícius
-              <br />
-              <span className="editorial-highlight editorial-serif">Araújo</span>
-            </h1>
-          </div>
-
-          <div>
-            <p className="mt-8 max-w-[540px] text-[18px] max-[767px]:text-[21px] leading-[1.6] text-ink/80 font-normal">
-              Vídeos UGC com presença masculina para apresentar produtos e serviços de um jeito natural, direto e feito para social e ads.
-            </p>
-          </div>
-
-          <div className="w-full">
-            <div className="mt-10 flex w-full max-w-[680px] items-start justify-between gap-6">
-              <div className="flex items-start gap-3 flex-1 min-w-0">
+    <section className="editorial-cover-hero">
+      <div className="editorial-cover">
+        <img
+          src={heroCoverAsset.url}
+          alt="Vinícius Araújo sorrindo, de boné preto, com prédios e plantas ao fundo"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <span className="editorial-cover-shade" aria-hidden="true" />
+        <span className="editorial-cover-rec">● gravando</span>
+        <h1 className="editorial-cover-name">
+          <span className="editorial-cover-first">vinícius</span> 
+          <span className="editorial-cover-last editorial-serif">araújo</span>
+        </h1>
+      </div>
+      <div className="editorial-cover-body">
+        <div className="editorial-cover-intro">
+          <span className="editorial-cover-kicker">UGC Creator Masculino · São Paulo, Brasil</span>
+          <p>Vídeos UGC com presença masculina para apresentar produtos e serviços de um jeito natural, direto e feito para social e ads.</p>
+        </div>
+        <div className="editorial-cover-side">
+          <div className="editorial-cover-items">
+            <div className="flex items-start gap-3 flex-1 min-w-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
                   <Share2 size={18} />
                 </div>
@@ -420,11 +418,8 @@ function Hero() {
                   </span>
                 </div>
               </div>
-            </div>
           </div>
-
-          <div>
-            <div className="editorial-hero-actions mt-14 flex items-center gap-10">
+          <div className="editorial-hero-actions mt-14 flex items-center gap-10">
               <div className="flex items-center gap-4">
                 <a
                   href="https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app_absent=0"
@@ -481,44 +476,6 @@ function Hero() {
                 <div className="absolute -bottom-1 left-0 h-[2px] w-full bg-forest/20 transition-all duration-300 group-hover:bg-forest group-hover:h-[3px]" />
               </a>
             </div>
-          </div>
-        </div>
-
-        <div className="editorial-hero-photo relative w-[340px] shrink-0">
-          <div
-            className="relative overflow-hidden rounded-[22px] bg-ink shadow-2xl"
-            style={{
-              aspectRatio: "9 / 16",
-              border: "6px solid var(--color-ink)",
-              transform: "rotate(-3deg)",
-            }}
-          >
-            <img 
-              src={viniciusPhotoAsset.url} 
-              alt="Vinícius Araújo - UGC Creator Masculino"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            
-            <span className="editorial-recording">● gravando</span>
-            <div className="editorial-story-bars absolute inset-x-4 top-2 flex items-center gap-1.5 z-10">
-              <span
-                className="h-1 flex-1 rounded-full"
-                style={{ background: "var(--color-neon)" }}
-              />
-              <span className="h-1 flex-1 rounded-full bg-white/30" />
-              <span className="h-1 flex-1 rounded-full bg-white/30" />
-            </div>
-          </div>
-          <span
-            className="absolute -bottom-5 -left-8 -rotate-3 rounded-full px-5 py-2 text-[12px] max-[767px]:text-[14px] font-bold tracking-[0.2em] shadow-lg"
-            style={{ backgroundColor: "var(--color-ink)", color: "var(--color-neon)" }}
-          >
-            UGC CREATOR MASCULINO
-            <svg aria-hidden="true" className="editorial-hand-arrow" viewBox="0 0 48 48" fill="none"><path d="M5 6C30 1 40 17 29 39M22 31L29 40L39 33" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </span>
         </div>
       </div>
     </section>
