@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import viniciusAvatarAsset from "@/assets/vinicius-avatar.jpg.asset.json";
@@ -45,7 +46,7 @@ function RowInner({
   subtitle,
 }: {
   number: string;
-  title: string;
+  title: ReactNode;
   subtitle: string;
 }) {
   return (
@@ -112,7 +113,15 @@ function LinksPage() {
           </Button>
           <Button asChild variant="ghost" className="links-action w-full">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              <RowInner number="02" title="Pedir orçamento no WhatsApp" subtitle="Resposta em até 24h úteis" />
+              <RowInner
+                number="02"
+                title={
+                  <>
+                    falar comigo no <span className="normal-case">WhatsApp</span>
+                  </>
+                }
+                subtitle="Resposta em até 24h úteis"
+              />
             </a>
           </Button>
           <Button asChild variant="ghost" className="links-action w-full">
