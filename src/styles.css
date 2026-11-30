@@ -982,3 +982,5 @@ iframe[src*="lovable.dev/badge"] {
 @media (max-width: 767px) { .home-editorial .editorial-cover img { object-position: 50% 30%; } .home-editorial .editorial-cover-name { bottom: 24%; } }
 @media (min-width: 768px) { .home-editorial .editorial-cover-name { bottom: 6%; } }
 .home-editorial .editorial-cover-last { background: #c5f25c; padding: 0.02em 0.12em 0.08em; border-radius: 6px; transform: rotate(-1deg); line-height: 1; }
+@media (min-width: 768px) { .home-editorial .editorial-cover img { object-position: 50% 70%; } .home-editorial .editorial-cover-name { bottom: 6%; } }
+@media (max-width: 767px) { .home-editorial .editorial-cover-name { bottom: 7%; font-size: clamp(36px, 11vw, 52px); } }
