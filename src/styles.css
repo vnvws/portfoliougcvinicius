@@ -975,3 +975,37 @@ iframe[src*="lovable.dev/badge"] {
 .home-editorial .editorial-feedbacks .animate-marquee { align-items: flex-start; }
 .home-editorial .editorial-feedback-card { width: 300px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--color-home-border) !important; }
 @media (max-width: 767px) { .home-editorial .editorial-feedback-card { width: 80vw; } }
+
+/* Engagement: 3 vídeos lado a lado no celular */
+@media (max-width: 767px) {
+  .home-editorial .editorial-engagement .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-width: none;
+  }
+  .home-editorial .editorial-engagement .editorial-phone {
+    border-width: 3px !important;
+    border-radius: 14px !important;
+  }
+  .home-editorial .editorial-engagement .editorial-play-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .home-editorial .editorial-engagement .editorial-play-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .home-editorial .editorial-engagement .mt-4 { margin-top: 10px; }
+  .home-editorial .editorial-engagement .mt-4 p:first-child {
+    font-size: 17px;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  .home-editorial .editorial-engagement .mt-4 p:last-child {
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: .04em;
+    margin-top: 4px;
+  }
+}
