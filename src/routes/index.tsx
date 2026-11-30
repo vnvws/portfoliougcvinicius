@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { EditorialTitle } from "@/components/site/EditorialTitle";
+import { ResultsSection } from "@/components/site/ResultsSection";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState, useEffect, useRef, memo } from "react";
 import { Play, ArrowUpRight, ChevronRight, BarChart3, Target, PlayCircle, MessageCircle, X } from "lucide-react";
@@ -149,6 +150,7 @@ function Index() {
           </section>
 
           <FeedbackSection />
+          <ResultsSection />
 
           <Suspense fallback={<div className="h-96" />}>
             <div className="optimize-section">
