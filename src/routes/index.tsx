@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { EditorialTitle } from "@/components/site/EditorialTitle";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useState, useEffect, useRef, memo } from "react";
-import { Play, Instagram, Mail, ArrowUpRight, ChevronRight, BarChart3, Target, Share2, TrendingUp, Video, PlayCircle, MessageCircle, X } from "lucide-react";
+import { Play, ArrowUpRight, ChevronRight, BarChart3, Target, PlayCircle, MessageCircle, X } from "lucide-react";
 import { useInView } from "@/components/site/Reveal";
 import { InlineVideo } from "@/components/site/InlineVideo";
 import { FixedScale, useVideoControl } from "@/components/site/FixedScale";
@@ -369,114 +369,6 @@ function Hero() {
           <span className="editorial-cover-first">vinícius</span> 
           <span className="editorial-cover-last editorial-serif">araújo</span>
         </h1>
-      </div>
-      <div className="editorial-cover-body">
-        <div className="editorial-cover-intro">
-          <span className="editorial-cover-kicker">UGC Creator Masculino · São Paulo, Brasil</span>
-          <p>Vídeos UGC com presença masculina para apresentar produtos e serviços de um jeito natural, direto e feito para social e ads.</p>
-        </div>
-        <div className="editorial-cover-side">
-          <div className="editorial-cover-items">
-            <div className="flex items-start gap-3 flex-1 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
-                  <Share2 size={18} />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] max-[767px]:text-[15px] font-bold leading-tight text-ink uppercase tracking-wider">
-                    FEITO PARA SOCIAL
-                  </span>
-                  <span className="text-[11px] max-[767px]:text-[13px] font-normal leading-tight text-ink/60 mt-0.5">
-                    Reels, TikTok e Shorts
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 flex-1 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
-                  <TrendingUp size={18} />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] max-[767px]:text-[15px] font-bold leading-tight text-ink uppercase tracking-wider">
-                    PRONTO PARA ADS
-                  </span>
-                  <span className="text-[11px] max-[767px]:text-[13px] font-normal leading-tight text-ink/60 mt-0.5">
-                    Conteúdo pensado para campanhas
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 flex-1 min-w-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
-                  <Video size={18} />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] max-[767px]:text-[15px] font-bold leading-tight text-ink uppercase tracking-wider">
-                    PRODUÇÃO COMPLETA
-                  </span>
-                  <span className="text-[11px] max-[767px]:text-[13px] font-normal leading-tight text-ink/60 mt-0.5">
-                    Roteiro, gravação e edição
-                  </span>
-                </div>
-              </div>
-          </div>
-          <div className="editorial-hero-actions mt-14 flex items-center gap-10">
-              <div className="flex items-center gap-4">
-                <a
-                  href="https://api.whatsapp.com/message/RRN5XSTCXBCBK1?autoload=1&app_absent=0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Falar comigo pelo WhatsApp"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
-                >
-                  <MessageCircle size={22} />
-                </a>
-                <a
-                  href="https://www.instagram.com/_oviniciusaraujo/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver meu Instagram"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
-                >
-                  <Instagram size={22} />
-                </a>
-                <a
-                  href="https://www.tiktok.com/@viniviews_"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver meu TikTok"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
-                >
-                  <svg 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    strokeWidth="2" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round" 
-                    className="h-[22px] w-[22px]"
-                  >
-                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                  </svg>
-                </a>
-                <a
-                  href="mailto:comercial.viniciusugc@gmail.com"
-                  aria-label="Enviar um e-mail"
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-forest/5 text-forest transition-all duration-300 hover:bg-neon hover:text-ink hover:-translate-y-1 active:scale-90 touch-manipulation"
-                >
-                  <Mail size={22} />
-                </a>
-              </div>
-
-              <a
-                href="#portfolio"
-                className="editorial-primary group relative flex items-center gap-2 font-display text-[18px] max-[767px]:text-[21px] font-black tracking-widest text-forest transition-all duration-300 hover:opacity-70 active:scale-95"
-              >
-                <span>VER PORTFÓLIO</span>
-                <ChevronRight size={22} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-                <div className="absolute -bottom-1 left-0 h-[2px] w-full bg-forest/20 transition-all duration-300 group-hover:bg-forest group-hover:h-[3px]" />
-              </a>
-            </div>
-        </div>
       </div>
     </section>
   );
