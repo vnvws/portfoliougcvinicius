@@ -152,14 +152,10 @@ export function InlineVideo({
           {/* Overlay de Play */}
           <div className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors hover:bg-black/0">
             <span
-              className="editorial-play-btn flex items-center justify-center rounded-full backdrop-blur-sm transition-transform duration-300 active:scale-90"
+              className="editorial-play-btn flex items-center justify-center rounded-full transition-transform duration-300"
               style={{
                 height: iconSize * 2.8,
                 width: iconSize * 2.8,
-                border: "1px solid var(--color-neon)",
-                color: "var(--color-neon)",
-                background: "rgba(0,0,0,0.25)",
-                boxShadow: "0 0 20px rgba(57, 255, 20, 0.2)"
               }}
             >
               <Play size={iconSize} strokeWidth={2.4} className="ml-1" />
