@@ -367,7 +367,7 @@ function Hero() {
         <span className="editorial-cover-rec">● gravando</span>
         <h1 className="editorial-cover-name">
           <span className="editorial-cover-first">vinícius</span> 
-          <span className="editorial-cover-last editorial-serif">araújo</span>
+          <span className="editorial-cover-last editorial-brush editorial-serif">araújo</span>
         </h1>
       </div>
     </section>
