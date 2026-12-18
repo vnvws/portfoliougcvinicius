@@ -46,7 +46,7 @@ function Logo({ name, src }: Brand) {
         alt={`Logo da marca ${name}`}
         width={96}
         height={96}
-        loading="eager"
+        loading="lazy"
         className="h-full w-full object-cover object-center pointer-events-none" 
         onError={(e) => {
           (e.target as HTMLImageElement).style.display = 'none';

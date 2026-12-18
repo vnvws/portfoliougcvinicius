@@ -389,13 +389,15 @@ function Hero() {
         <img
           src={heroCoverAsset.url}
           alt="Vinícius Araújo, UGC Creator masculino em São Paulo"
+          width={1454}
+          height={818}
           loading="eager"
           fetchPriority="high"
           decoding="async"
         />
         <span className="editorial-cover-shade" aria-hidden="true" />
         <span className="editorial-cover-rec">● gravando</span>
-        <h1 className="editorial-cover-name">
+        <h1 className="editorial-cover-name" aria-label="Vinícius Araújo">
           <span className="editorial-cover-first">vinícius</span> 
           <span className="editorial-cover-last editorial-brush editorial-serif">araújo</span>
         </h1>

@@ -15,3 +15,5 @@
 - Use EditorialTitle for home section headings so italic highlights remain consistent without changing section content.
 - Keep investment totals and video quantities in the browser-safe investments module; derive per-video amounts from these values so mobile tabs and desktop cards cannot diverge.
 - Keep campaign proof in ResultsSection with scoped home styles and an accessible image dialog; this preserves the original screenshot and isolates interactions from portfolio video playback.
+- Keep page-specific SEO and JSON-LD in leaf route heads, with absolute public-origin URLs and a share-sized rendition of the cover; this preserves initial-HTML discovery without changing visible content.
+- Serve the explicitly requested two-page sitemap as public/sitemap.xml, preserving its content-change dates rather than using build dates; this keeps the response XML and independent of SPA rendering.

@@ -55,7 +55,7 @@ export function ResultsSection() {
               </div>
               <DialogDescription className="sr-only">Print original dos resultados da campanha. Use aumentar para ler os detalhes.</DialogDescription>
               <div className={`results-lightbox-image${zoomed ? " is-zoomed" : ""}`}>
-                <img src={resultsAsset.url} alt={PRINT_ALT} width={1280} height={354} />
+                <img src={resultsAsset.url} alt={PRINT_ALT} width={1280} height={354} loading="lazy" />
               </div>
             </DialogPrimitive.Content>
           </DialogPortal>
