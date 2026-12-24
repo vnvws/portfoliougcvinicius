@@ -37,9 +37,6 @@ const PackageSection = lazy(() => import("@/components/site/PackageSection"));
 const ContactSection = lazy(() => import("@/components/site/ContactSection"));
 const ProcessSection = lazy(() => import("@/components/site/ProcessSection"));
 
-
-
-
 const SITE_URL = "https://viniciusdearaujo.com.br";
 const HOME_URL = `${SITE_URL}/`;
 const HOME_TITLE = "Vinícius Araújo | UGC Creator Masculino em São Paulo";
@@ -75,20 +72,37 @@ export const Route = createFileRoute("/")({
           "@type": "Person",
           name: "Vinícius Araújo",
           jobTitle: "UGC Creator",
-          description: "UGC Creator masculino em São Paulo que cria vídeos autênticos de rotina, viagens e anúncios para marcas.",
+          description:
+            "UGC Creator masculino em São Paulo que cria vídeos autênticos de rotina, viagens e anúncios para marcas.",
           url: HOME_URL,
           image: HERO_IMAGE_URL,
-          address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "São Paulo",
+            addressRegion: "SP",
+            addressCountry: "BR",
+          },
           knowsAbout: ["UGC", "User Generated Content", "criação de conteúdo para marcas", "vídeos para anúncios"],
           sameAs: ["https://www.instagram.com/_oviniciusaraujo/", "https://www.tiktok.com/@viniviews_"],
         }),
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Vinícius Araújo | UGC Creator Masculino", url: HOME_URL }),
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Vinícius Araújo | UGC Creator Masculino",
+          url: HOME_URL,
+        }),
       },
     ],
-    links: [{ rel: "canonical", href: HOME_URL }, { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" }],
+    links: [
+      { rel: "canonical", href: HOME_URL },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Caveat:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+    ],
   }),
   component: Index,
 });
@@ -129,7 +143,7 @@ function Index() {
           </nav>
 
           <Hero />
-          
+
           <section className="editorial-brands relative overflow-hidden">
             <div className="mx-auto w-[1240px] px-12">
               <div className="flex items-center gap-4">
@@ -146,13 +160,15 @@ function Index() {
           <div className="editorial-about-band">
             <About />
           </div>
-          
+
           <EngagementSection />
 
           {/* Portfolio Section - Tabbed for Maximum Performance */}
           <section id="portfolio" className="editorial-portfolio mx-auto w-[1240px] pt-12 pb-16">
             <div className="mb-8 flex flex-col items-center">
-              <span className="text-[11px] max-[767px]:text-[14px] font-bold tracking-[0.4em] text-forest/40 uppercase mb-4">Portfólio</span>
+              <span className="text-[11px] max-[767px]:text-[14px] font-bold tracking-[0.4em] text-forest/40 uppercase mb-4">
+                Portfólio
+              </span>
               <EditorialTitle word="gravei">o que eu já </EditorialTitle>
             </div>
 
@@ -161,19 +177,20 @@ function Index() {
             </div>
 
             <div className="relative">
-              {niches.map((niche, index) => (
-                activeTab === niche.id && (
-                  <div key={niche.id} className="animate-in fade-in duration-500">
-                    <div className="mb-12 px-12">
-                      <h2 className="font-display text-[clamp(42px,6vw,64px)] font-black tracking-[-0.04em] text-forest leading-tight">
-                        {niche.title}
-                      </h2>
-                      <div className="mt-2 h-[2px] w-32 bg-neon/30" />
+              {niches.map(
+                (niche, index) =>
+                  activeTab === niche.id && (
+                    <div key={niche.id} className="animate-in fade-in duration-500">
+                      <div className="mb-12 px-12">
+                        <h2 className="font-display text-[clamp(42px,6vw,64px)] font-black tracking-[-0.04em] text-forest leading-tight">
+                          {niche.title}
+                        </h2>
+                        <div className="mt-2 h-[2px] w-32 bg-neon/30" />
+                      </div>
+                      <PortfolioGrid niche={niche} index={index} />
                     </div>
-                    <PortfolioGrid niche={niche} index={index} />
-                  </div>
-                )
-              ))}
+                  ),
+              )}
             </div>
           </section>
 
@@ -191,7 +208,7 @@ function Index() {
               <InvestmentSection />
             </div>
           </Suspense>
-          
+
           <Suspense fallback={<div className="h-96" />}>
             <div className="optimize-section">
               <PackageSection />
@@ -212,34 +229,30 @@ function Index() {
 }
 
 function PortfolioGrid({ niche, index }: { niche: Niche; index: number }) {
-
-  return (
-    <PortfolioGridInner niche={niche} index={index} />
-  );
+  return <PortfolioGridInner niche={niche} index={index} />;
 }
-
 
 const PortfolioGridInner = memo(function PortfolioGridInner({ niche, index }: { niche: Niche; index: number }) {
   const [visibleCount, setVisibleCount] = useState(12);
   const isAll = niche.id === "todos";
-  
+
   const displayedVideos = isAll ? niche.videos.slice(0, visibleCount) : niche.videos;
   const hasMore = isAll && visibleCount < niche.videos.length;
 
   const loadMore = () => {
-    setVisibleCount(prev => prev + 12);
+    setVisibleCount((prev) => prev + 12);
   };
 
   return (
     <div className="space-y-12">
-      <NicheSection 
+      <NicheSection
         niche={{
           ...niche,
-          videos: displayedVideos
-        }} 
-        index={index} 
+          videos: displayedVideos,
+        }}
+        index={index}
       />
-      
+
       {hasMore && (
         <div className="flex justify-center pb-12">
           <Button
@@ -256,7 +269,6 @@ const PortfolioGridInner = memo(function PortfolioGridInner({ niche, index }: { 
 
 // Removido NicheWrapper pois agora usamos Abas Reais para otimização de memória extrema.
 
-
 function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChange: (id: string) => void }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
@@ -265,10 +277,10 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
   const checkScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
-    
+
     const canScrollLeft = el.scrollLeft > 5;
-    const canScrollRight = el.scrollLeft < (el.scrollWidth - el.clientWidth - 5);
-    
+    const canScrollRight = el.scrollLeft < el.scrollWidth - el.clientWidth - 5;
+
     setShowLeftArrow(canScrollLeft);
     setShowRightArrow(canScrollRight);
   };
@@ -278,26 +290,26 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
     if (!el) return;
 
     checkScroll();
-    
+
     const ro = new ResizeObserver(checkScroll);
     ro.observe(el);
-    
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    
+
+    el.addEventListener("scroll", checkScroll, { passive: true });
+
     return () => {
       ro.disconnect();
-      el.removeEventListener('scroll', checkScroll);
+      el.removeEventListener("scroll", checkScroll);
     };
   }, []);
 
-  const scroll = (direction: 'left' | 'right') => {
+  const scroll = (direction: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
-    
+
     const scrollAmount = 280;
     el.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth'
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
     });
   };
 
@@ -308,7 +320,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
         <>
           <div className="pointer-events-none absolute inset-y-0 left-12 z-20 w-24 bg-gradient-to-r from-bone via-bone/80 to-transparent transition-opacity duration-500" />
           <Button
-            onClick={() => scroll('left')}
+            onClick={() => scroll("left")}
             className="absolute left-[52px] top-1/2 z-30 -translate-y-1/2 text-forest/40 transition-all hover:text-neon hover:scale-110 active:scale-95"
             aria-label="Ver nichos anteriores"
           >
@@ -318,14 +330,14 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
       )}
 
       {/* Main Scrollable Area */}
-      <div 
+      <div
         ref={scrollRef}
         role="tablist"
         aria-label="Nichos do portfólio"
         className="editorial-niche-tablist flex w-full items-center gap-x-10 overflow-x-auto overflow-y-hidden pb-4 scrollbar-none snap-x snap-mandatory touch-pan-x"
         style={{
-          msOverflowStyle: 'none',
-          scrollbarWidth: 'none',
+          msOverflowStyle: "none",
+          scrollbarWidth: "none",
         }}
       >
         {niches.map((niche) => (
@@ -338,36 +350,28 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
             role="tab"
             aria-label={`Nicho ${niche.title}`}
             className={`group relative flex-shrink-0 cursor-none py-2 font-display text-[14px] max-[767px]:text-[17px] font-bold tracking-[0.15em] uppercase transition-all duration-300 snap-start focus-visible:text-neon ${
-              activeTab === niche.id 
-                ? 'text-forest' 
-                : 'text-forest/30 hover:text-forest/60'
+              activeTab === niche.id ? "text-forest" : "text-forest/30 hover:text-forest/60"
             }`}
           >
             <span className="relative z-10">{niche.title}</span>
             {activeTab === niche.id && (
-              <div 
-                className="absolute -bottom-1 left-0 h-[2px] w-full bg-neon animate-in fade-in zoom-in duration-300" 
-              />
+              <div className="absolute -bottom-1 left-0 h-[2px] w-full bg-neon animate-in fade-in zoom-in duration-300" />
             )}
             <div className="absolute inset-x-0 -bottom-1 h-[1px] w-0 bg-forest/10 transition-all duration-300 group-hover:w-full" />
           </Button>
         ))}
       </div>
-      
+
       {/* Right Indicator */}
       {showRightArrow && (
         <>
           <div className="pointer-events-none absolute inset-y-0 right-12 z-20 w-24 bg-gradient-to-l from-bone via-bone/80 to-transparent transition-opacity duration-500" />
           <Button
-            onClick={() => scroll('right')}
+            onClick={() => scroll("right")}
             className="absolute right-[52px] top-1/2 z-30 -translate-y-1/2 text-forest/40 transition-all hover:text-neon hover:scale-110 active:scale-95"
             aria-label="Ver mais nichos"
           >
-            <ChevronRight 
-              className="animate-hint-arrow" 
-              size={20} 
-              strokeWidth={2.5} 
-            />
+            <ChevronRight className="animate-hint-arrow" size={20} strokeWidth={2.5} />
           </Button>
         </>
       )}
@@ -377,7 +381,7 @@ function PortfolioNav({ activeTab, onTabChange }: { activeTab: string; onTabChan
 
 function Hero() {
   const { setActiveVideoSrc } = useVideoControl();
-  
+
   // Limpar qualquer vídeo ativo ao carregar o Hero (topo da página)
   useEffect(() => {
     setActiveVideoSrc(null);
@@ -398,8 +402,13 @@ function Hero() {
         <span className="editorial-cover-shade" aria-hidden="true" />
         <span className="editorial-cover-rec">● gravando</span>
         <h1 className="editorial-cover-name" aria-label="Vinícius Araújo">
-          <span className="editorial-cover-first">vinícius</span> 
-          <span className="editorial-cover-last editorial-brush editorial-serif">araújo</span>
+          <span className="editorial-cover-first">vinícius</span>
+          <span
+            className="editorial-cover-last editorial-brush editorial-serif"
+            style={{ color: "#fff", textTransform: "none" }}
+          >
+            Araújo
+          </span>
         </h1>
         <p className="sr-only">UGC Creator masculino em São Paulo</p>
       </div>
@@ -424,17 +433,36 @@ function About() {
             />
           </figure>
           <p className="editorial-about-note" aria-hidden="true">
-            <svg viewBox="0 0 48 40" fill="none"><path d="M44 4C30 4 14 10 8 30M3 22L8 32L17 26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 48 40" fill="none">
+              <path
+                d="M44 4C30 4 14 10 8 30M3 22L8 32L17 26"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             eu, na estrada
           </p>
         </Reveal>
         <Reveal delay={140} className="editorial-about-text">
           <span className="editorial-about-kicker">Quem está por trás</span>
-          <h2 className="editorial-title editorial-about-title">oi, eu sou o <span className="editorial-serif editorial-brush">Vinícius</span></h2>
+          <h2 className="editorial-title editorial-about-title">
+            oi, eu sou o <span className="editorial-serif editorial-brush">Vinícius</span>
+          </h2>
           <div className="editorial-about-copy">
             <p>Sou o Vinícius, UGC creator formado pela vida.</p>
-            <p>Já tentei várias formas de ganhar dinheiro na internet: vender tênis, tocar loja em marketplace, testar diferentes modelos. Antes disso, trabalhei no McDonald’s, tentei ser fotógrafo e explorei caminhos criativos que não deram certo de primeira. Tudo isso virou bagagem. Hoje sou detalhista com meus conteúdos, tenho senso estético apurado e foco total em criar vídeos naturais, que parecem reais porque são.</p>
-            <p>Fora do trabalho, curto viajar, conhecer lugares novos, fazer atividades ao ar livre e manter a rotina de treino. Esse lifestyle aparece nos meus conteúdos de forma orgânica.</p>
+            <p>
+              Já tentei várias formas de ganhar dinheiro na internet: vender tênis, tocar loja em marketplace, testar
+              diferentes modelos. Antes disso, trabalhei no McDonald’s, tentei ser fotógrafo e explorei caminhos
+              criativos que não deram certo de primeira. Tudo isso virou bagagem. Hoje sou detalhista com meus
+              conteúdos, tenho senso estético apurado e foco total em criar vídeos naturais, que parecem reais porque
+              são.
+            </p>
+            <p>
+              Fora do trabalho, curto viajar, conhecer lugares novos, fazer atividades ao ar livre e manter a rotina de
+              treino. Esse lifestyle aparece nos meus conteúdos de forma orgânica.
+            </p>
             <p className="editorial-about-strong">Eu não vendo produto, eu mostro experiência real.</p>
             <p>E é isso que gera conexão de verdade com o público e com as marcas.</p>
           </div>
@@ -444,7 +472,17 @@ function About() {
   );
 }
 
-function CountUp({ end, duration = 2000, prefix = "", suffix = "" }: { end: number; duration?: number; prefix?: string; suffix?: string }) {
+function CountUp({
+  end,
+  duration = 2000,
+  prefix = "",
+  suffix = "",
+}: {
+  end: number;
+  duration?: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const [count, setCount] = useState(0);
   const { ref, inView } = useInView<HTMLSpanElement>(0.1);
   const hasStarted = useRef(false);
@@ -467,7 +505,9 @@ function CountUp({ end, duration = 2000, prefix = "", suffix = "" }: { end: numb
 
   return (
     <span ref={ref} className="tabular-nums">
-      {prefix}{count.toLocaleString('pt-BR')}{suffix}
+      {prefix}
+      {count.toLocaleString("pt-BR")}
+      {suffix}
     </span>
   );
 }
@@ -477,18 +517,18 @@ function EngagementSection() {
     {
       url: "https://youtube.com/shorts/bePfSKXFfME?feature=share",
       views: 122,
-      platform: "Instagram"
+      platform: "Instagram",
     },
     {
       url: "https://youtube.com/shorts/k8V2_CJa-8M?feature=share",
       views: 190,
-      platform: "TikTok"
+      platform: "TikTok",
     },
     {
       url: "https://youtube.com/shorts/Ra4LIIQWTRE?si=cj8Cf5wOQe9vdqtz",
       views: 420,
-      platform: "TikTok"
-    }
+      platform: "TikTok",
+    },
   ];
 
   return (
@@ -507,15 +547,15 @@ function EngagementSection() {
           {engagementVideos.map((video, idx) => (
             <Reveal key={video.url} delay={200 + idx * 100}>
               <div className="flex flex-col items-center">
-                <div 
+                <div
                   className="editorial-phone relative w-full overflow-hidden rounded-[22px] bg-ink shadow-2xl"
-                  style={{ 
+                  style={{
                     aspectRatio: "9 / 16",
-                    border: "1px solid rgba(125, 255, 0, 0.2)"
+                    border: "1px solid rgba(125, 255, 0, 0.2)",
                   }}
                 >
-                  <InlineVideo 
-                    youtubeUrl={video.url} 
+                  <InlineVideo
+                    youtubeUrl={video.url}
                     altText={`Vídeo UGC com mais de ${video.views} mil views no ${video.platform} por Vinícius Araújo`}
                   />
                 </div>
@@ -535,8 +575,6 @@ function EngagementSection() {
     </section>
   );
 }
-
-
 
 function FeedbackSection() {
   const feedbacks = [
@@ -559,11 +597,11 @@ function FeedbackSection() {
           <EditorialTitle word="Feedbacks" />
         </Reveal>
       </div>
-      
-      <div className="relative w-full overflow-hidden px-12 touch-pan-x" style={{ isolation: 'isolate' }}>
-        <div 
+
+      <div className="relative w-full overflow-hidden px-12 touch-pan-x" style={{ isolation: "isolate" }}>
+        <div
           className="flex w-max gap-6 animate-marquee"
-          style={{ 
+          style={{
             transform: "translate3d(0, 0, 0)",
             WebkitTransform: "translate3d(0, 0, 0)",
           }}
@@ -592,7 +630,9 @@ function FeedbackSection() {
 const FEEDBACK_CROP_BOTTOM = [690, 575, 673, 666, 673, 611, 594, 673, 705, 650];
 
 function FeedbackCard({ src, index }: { src: string; index: number }) {
-  const left = 150, top = 233, width = 780;
+  const left = 150,
+    top = 233,
+    width = 780;
   const height = (FEEDBACK_CROP_BOTTOM[index] ?? 700) - top;
   return (
     <div className="editorial-feedback-card relative flex-shrink-0 overflow-hidden">
@@ -605,7 +645,12 @@ function FeedbackCard({ src, index }: { src: string; index: number }) {
           loading="lazy"
           decoding="async"
           className="absolute max-w-none"
-          style={{ width: `${(1080 / width) * 100}%`, left: `-${(left / width) * 100}%`, top: `-${(top / height) * 100}%`, height: `${(864 / height) * 100}%` }}
+          style={{
+            width: `${(1080 / width) * 100}%`,
+            left: `-${(left / width) * 100}%`,
+            top: `-${(top / height) * 100}%`,
+            height: `${(864 / height) * 100}%`,
+          }}
         />
       </div>
     </div>
@@ -641,11 +686,11 @@ function ExitPopup() {
           <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-forest/5 text-neon">
             <MessageCircle size={32} />
           </div>
-          
+
           <h2 className="mb-4 font-display text-[clamp(28px,4vw,32px)] font-black leading-tight text-forest">
             Vamos decolar <span className="editorial-highlight editorial-serif">sua marca?</span>
           </h2>
-          
+
           <p className="mb-10 text-[16px] max-[767px]:text-[17px] leading-relaxed text-forest/70">
             Peça agora sua proposta personalizada. Eu volto em até 24h úteis para darmos início à sua próxima campanha.
           </p>
@@ -656,13 +701,13 @@ function ExitPopup() {
             rel="noopener noreferrer"
             className="editorial-primary group relative flex w-full items-center justify-center gap-3 rounded-2xl bg-neon py-5 text-[14px] max-[767px]:text-[15px] font-bold tracking-[0.2em] text-ink transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{
-              boxShadow: "var(--shadow-home-hard)"
+              boxShadow: "var(--shadow-home-hard)",
             }}
           >
             SOLICITAR PROPOSTA
             <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
-          
+
           <Button
             onClick={() => setIsOpen(false)}
             className="mt-6 text-[12px] max-[767px]:text-[13px] font-bold tracking-widest text-forest/40 uppercase transition-colors hover:text-forest"
