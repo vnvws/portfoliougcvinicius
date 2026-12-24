@@ -154,6 +154,83 @@ export type Niche = {
 
 export const niches: Niche[] = [
   {
+    id: "autocuidado",
+    title: "Autocuidado",
+    layout: "vertical",
+    videos: [
+      {
+        title: "Fator 5",
+        description: "Body splash em gel",
+        src: autocuidado6.url,
+        poster: autocuidado6Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "Nero",
+        description: "Sérum fácil para homens",
+        src: autocuidado7.url,
+        poster: autocuidado7Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "Parfum Brasil",
+        description: "Kit de perfumes árabes",
+        src: autocuidado8.url,
+        poster: autocuidado8Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "B.URB",
+        description: "Skincare feito para os homens",
+        src: autocuidado5.url,
+        poster: autocuidado5Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "ALVA",
+        description: "Desodorante cristal em spray",
+        src: autocuidado1.url,
+        poster: autocuidado1Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "O Aristocrata",
+        description: "Sabote para homem de verdade",
+        src: autocuidado2.url,
+        poster: autocuidado2Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "Touti Cosmetics",
+        description: "Perfumes de times de futebol",
+        src: autocuidado3.url,
+        poster: autocuidado3Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "PROPER JACK",
+        description: "Assinatura de skincare para homens",
+        src: autocuidado4.url,
+        poster: autocuidado4Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "Vyon",
+        description: "Camuflagem capilar",
+        src: autocuidado9.url,
+        poster: autocuidado9Poster.url,
+        label: "9:16",
+      },
+      {
+        title: "Vyon",
+        description: "Chega de cobrir a sua calvície",
+        src: autocuidado10.url,
+        poster: autocuidado10Poster.url,
+        label: "9:16",
+      },
+    ],
+  },
+  {
     id: "grupos-de-promocao",
     title: "Grupos de Promoção",
     layout: "vertical",
@@ -163,57 +240,57 @@ export const niches: Niche[] = [
         description: "Onde comprar energético barato",
         src: gruposdepromocao1.url,
         poster: gruposdepromocao1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Rei da Promo",
         description: "Grupo com os melhores descontos da internet",
         src: gruposdepromocao2.url,
         poster: gruposdepromocao2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Urubu das Promos",
         description: "Creatina pagando barato",
         src: gruposdepromocao3.url,
         poster: gruposdepromocao3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Urubu das Promos",
         description: "Compras no mercado x no grupo",
         src: gruposdepromocao4.url,
         poster: gruposdepromocao4Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Pegar Promo",
         description: "Comparativo de preço Cueca Mash",
         src: gruposdepromocao5.url,
         poster: gruposdepromocao5Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Promoções do Dia",
         description: "Achado secreto de promoções",
         src: gruposdepromocao6.url,
         poster: gruposdepromocao6Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Promoções do Dia",
         description: "Ofertas na Black Friday",
         src: gruposdepromocao7.url,
         poster: gruposdepromocao7Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Promoções do Dia",
         description: "Descoberta do grupo",
         src: gruposdepromocao8.url,
         poster: gruposdepromocao8Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -226,78 +303,78 @@ export const niches: Niche[] = [
         description: "Guarda-roupas otimizado com roupas básicas",
         src: moda1.url,
         poster: moda1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "LAWE",
         description: "Moda básica de altíssima qualidade",
         src: moda2.url,
         poster: moda2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Informal",
         description: "Como se vestir bem gastando pouco",
         src: moda3.url,
         poster: moda3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Informal",
         description: "Arrume-se comigo para o dia a dia",
         src: moda4.url,
         poster: moda4Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Vegano Shoes",
         description: "Tênis sustentável e confortável",
         src: moda5.url,
         poster: moda5Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Minimal Club",
         description: "A camiseta básica perfeita",
         src: moda6.url,
         poster: moda6Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Minimal Club",
         description: "Calça Jeans com caimento impecável",
         src: moda7.url,
         poster: moda7Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Strip Me",
         description: "Camisetas com estampas exclusivas",
         src: moda8.url,
         poster: moda8Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "DOCT",
         description: "Calças cargo indispensáveis",
         src: moda9.url,
         poster: moda9Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Drip Street",
         description: "Air Jordan 4",
         src: moda10.url,
         poster: moda10Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Rainha",
         description: "O tênis perfeito para treinar",
         src: moda11.url,
         poster: moda11Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -310,29 +387,29 @@ export const niches: Niche[] = [
         description: "E-Sim internacional em uma roadtrip pela Europa",
         src: vg1.url,
         poster: vgPoster1.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Airbnb",
         description: "Casa container em Interlagos",
         src: vg2.url,
         poster: vgPoster2.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Airbnb",
         description: "Apartamento de luxo em Buenos Aires",
         src: vg3.url,
         poster: vgPoster3.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Picnic",
         description: "Cartão de crédito internacional na Argentina",
         src: vg4.url,
         poster: vgPoster4.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -345,155 +422,78 @@ export const niches: Niche[] = [
         description: "Aprender inglês nunca foi tão fácil",
         src: appseservicos1.url,
         poster: appseservicos1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Canva",
         description: "Criando um post em segundos com a IA do Canva",
         src: appseservicos2.url,
         poster: appseservicos2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Vision Cursor",
         description: "Personalize o cursor do seu mouse",
         src: appseservicos3.url,
         poster: appseservicos3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Inner AI",
         description: "Plataforma completa com mais de 50 IAs",
         src: appseservicos4.url,
         poster: appseservicos4Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Lemon Cash",
         description: "Wallet híbrida multi moedas",
         src: appseservicos5.url,
         poster: appseservicos5Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "My Dream Setup",
         description: "Site para montar seu setup virtualmente",
         src: appseservicos6.url,
         poster: appseservicos6Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Auto Agente",
         description: "Pratique para prova do detran em casa",
         src: appseservicos7.url,
         poster: appseservicos7Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Canva",
         description: "Transformando foto em vídeo com a IA do Canva",
         src: appseservicos8.url,
         poster: appseservicos8Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Appmax",
         description: "Seu celular virou maquininha",
         src: appseservicos9.url,
         poster: appseservicos9Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Koin",
         description: "Pague com Pix parcelado",
         src: appseservicos10.url,
         poster: appseservicos10Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Radegondes",
         description: "Estude para concursos com quem entende do assunto",
         src: appseservicos11.url,
         poster: appseservicos11Poster.url,
-        label: "9:16"
-      }
-    ],
-  },
-  {
-    id: "autocuidado",
-    title: "Autocuidado",
-    layout: "vertical",
-    videos: [
-      {
-        title: "ALVA",
-        description: "Desodorante cristal em spray",
-        src: autocuidado1.url,
-        poster: autocuidado1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
-      {
-        title: "O Aristocrata",
-        description: "Sabote para homem de verdade",
-        src: autocuidado2.url,
-        poster: autocuidado2Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Touti Cosmetics",
-        description: "Perfumes de times de futebol",
-        src: autocuidado3.url,
-        poster: autocuidado3Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "PROPER JACK",
-        description: "Assinatura de skincare para homens",
-        src: autocuidado4.url,
-        poster: autocuidado4Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "B.URB",
-        description: "Skincare feito para os homens",
-        src: autocuidado5.url,
-        poster: autocuidado5Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Fator 5",
-        description: "Body splash em gel",
-        src: autocuidado6.url,
-        poster: autocuidado6Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Nero",
-        description: "Sérum fácil para homens",
-        src: autocuidado7.url,
-        poster: autocuidado7Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Parfum Brasil",
-        description: "Kit de perfumes árabes",
-        src: autocuidado8.url,
-        poster: autocuidado8Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Vyon",
-        description: "Camuflagem capilar",
-        src: autocuidado9.url,
-        poster: autocuidado9Poster.url,
-        label: "9:16"
-      },
-      {
-        title: "Vyon",
-        description: "Chega de cobrir a sua calvície",
-        src: autocuidado10.url,
-        poster: autocuidado10Poster.url,
-        label: "9:16"
-      }
     ],
   },
   {
@@ -506,29 +506,29 @@ export const niches: Niche[] = [
         description: "Seu carro segurado por um valor justo",
         src: automotivo1.url,
         poster: automotivo1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "House Of Motors",
         description: "Tecnologia de limpeza a seco com carnaúba polimerizada",
         src: automotivo2.url,
         poster: automotivo2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Radnaq Automotive",
         description: "Espuma para limpeza de estofados",
         src: automotivo3.url,
         poster: automotivo3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Radnaq Automotive",
         description: "O óleo ideal para o motor do seu carro",
         src: automotivo4.url,
         poster: automotivo4Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -541,57 +541,57 @@ export const niches: Niche[] = [
         description: "O melhor mouse gamer com fio",
         src: tech1.url,
         poster: tech1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "JOINGO",
         description: "A garrafa tripé",
         src: tech2.url,
         poster: tech2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "MANCER",
         description: "Monitor gamer custo benefício",
         src: tech3.url,
         poster: tech3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "8BitDo",
         description: "Controle sem fio com layout do X-Box",
         src: tech4.url,
         poster: tech4Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Allchem",
         description: "Maneira segura de limpar seu PC gamer",
         src: tech5.url,
         poster: tech5Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Allchem",
         description: "Limpeza preventiva com álcool isopropílico",
         src: tech6.url,
         poster: tech6Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "NEGOCIUN",
         description: "O marketplace perfeito para comprar seu PS5",
         src: tech7.url,
         poster: tech7Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "DDPAI",
         description: "A dash Cam Plug and Play",
         src: tech8.url,
         poster: tech8Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -604,50 +604,50 @@ export const niches: Niche[] = [
         description: "Rankeando snacks proteicos",
         src: alimentosebebidas1.url,
         poster: alimentosebebidas1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "SMOO",
         description: "Sorvete desidratado em pasta",
         src: alimentosebebidas2.url,
         poster: alimentosebebidas2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "UP GAS",
         description: "O primeiro isotônico com gás do Brasil",
         src: alimentosebebidas3.url,
         poster: alimentosebebidas3Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Sam's Club",
         description: "Onde seu dinheiro vale muito mais",
         src: alimentosebebidas4.url,
         poster: alimentosebebidas4Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Campo Largo",
         description: "Vinhos para todos os gostos",
         src: alimentosebebidas5.url,
         poster: alimentosebebidas5Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Nutrindo Vidas",
         description: "Marmitas fit",
         src: alimentosebebidas6.url,
         poster: alimentosebebidas6Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "Sam's Club",
         description: "Compre e ganhe",
         src: alimentosebebidas7.url,
         poster: alimentosebebidas7Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
   {
@@ -660,22 +660,22 @@ export const niches: Niche[] = [
         description: "Tutorial de aplicação de película premium",
         src: youtube1.url,
         poster: youtube1Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "RDC Viagens",
         description: "Sua assinatura para viajar",
         src: youtube2.url,
         poster: youtube2Poster.url,
-        label: "9:16"
+        label: "9:16",
       },
       {
         title: "ManClub",
         description: "Desmatador: depilador para a região íntima masculina",
         src: youtube3.url,
         poster: youtube3Poster.url,
-        label: "9:16"
-      }
+        label: "9:16",
+      },
     ],
   },
 ];
