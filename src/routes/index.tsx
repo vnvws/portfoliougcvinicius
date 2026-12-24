@@ -37,6 +37,12 @@ import feedback12 from "@/assets/feedbacks/12.png.asset.json";
 import feedback13 from "@/assets/feedbacks/13.png.asset.json";
 import feedback14 from "@/assets/feedbacks/14.png.asset.json";
 import feedback15 from "@/assets/feedbacks/15.png.asset.json";
+import engagementHolaSim from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.mp4.asset.json";
+import engagementHolaSimPoster from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.jpg.asset.json";
+import engagementSetup from "@/assets/videos/apps-e-servicos/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.mp4.asset.json";
+import engagementSetupPoster from "@/assets/videos/apps-e-servicos/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.jpg.asset.json";
+import engagementRadnaq from "@/assets/videos/automotivo/03-radnaq-automotive-espuma-para-limpeza-de-estofados.mp4.asset.json";
+import engagementRadnaqPoster from "@/assets/videos/automotivo/03-radnaq-automotive-espuma-para-limpeza-de-estofados.jpg.asset.json";
 const InvestmentSection = lazy(() => import("@/components/site/InvestmentSection"));
 const PackageSection = lazy(() => import("@/components/site/PackageSection"));
 const ContactSection = lazy(() => import("@/components/site/ContactSection"));
@@ -517,17 +523,20 @@ function CountUp({
 function EngagementSection() {
   const engagementVideos = [
     {
-      url: "https://youtube.com/shorts/bePfSKXFfME?feature=share",
+      src: engagementHolaSim.url,
+      poster: engagementHolaSimPoster.url,
       views: 122,
       platform: "Instagram",
     },
     {
-      url: "https://youtube.com/shorts/k8V2_CJa-8M?feature=share",
+      src: engagementSetup.url,
+      poster: engagementSetupPoster.url,
       views: 190,
       platform: "TikTok",
     },
     {
-      url: "https://youtube.com/shorts/Ra4LIIQWTRE?si=cj8Cf5wOQe9vdqtz",
+      src: engagementRadnaq.url,
+      poster: engagementRadnaqPoster.url,
       views: 420,
       platform: "TikTok",
     },
@@ -547,7 +556,7 @@ function EngagementSection() {
       <div className="flex justify-center px-12">
         <div className="grid grid-cols-3 gap-8 w-full">
           {engagementVideos.map((video, idx) => (
-            <Reveal key={video.url} delay={200 + idx * 100}>
+            <Reveal key={video.src} delay={200 + idx * 100}>
               <div className="flex flex-col items-center">
                 <div
                   className="editorial-phone relative w-full overflow-hidden rounded-[22px] bg-ink shadow-2xl"
@@ -557,7 +566,8 @@ function EngagementSection() {
                   }}
                 >
                   <InlineVideo
-                    youtubeUrl={video.url}
+                    src={video.src}
+                    poster={video.poster}
                     altText={`Vídeo UGC com mais de ${video.views} mil views no ${video.platform} por Vinícius Araújo`}
                   />
                 </div>
