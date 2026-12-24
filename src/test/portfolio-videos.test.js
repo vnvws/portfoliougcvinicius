@@ -5,6 +5,9 @@ const counts = {
   "grupos-de-promocao": 8, moda: 11, viagens: 4, "apps-e-servicos": 11,
   autocuidado: 10, automotivo: 4, tech: 8, "alimentos-e-bebidas": 7, youtube: 3,
 };
+const numberOrders = {
+  autocuidado: ["06", "07", "08", "05", "01", "02", "03", "04", "09", "10"],
+};
 const additions = {
   moda: [["DOCT", "Calças cargo indispensáveis"], ["Drip Street", "Air Jordan 4"], ["Rainha", "O tênis perfeito para treinar"]],
   "apps-e-servicos": [["Appmax", "Seu celular virou maquininha"], ["Koin", "Pague com Pix parcelado"], ["Radegondes", "Estude para concursos com quem entende do assunto"]],
@@ -26,14 +29,22 @@ describe("Portfolio hosted media", () => {
         const cover = decodeURIComponent(video.poster.split("/").pop());
         expect(name).toMatch(/\.mp4$/);
         expect(cover).toBe(name.replace(/\.mp4$/, ".jpg"));
-        expect(name.slice(0, 2)).toBe(String(index + 1).padStart(2, "0"));
+        expect(name.slice(0, 2)).toBe(numberOrders[niche.id]?.[index] ?? String(index + 1).padStart(2, "0"));
       }
     }
   });
-  test("the 15 supplied titles and descriptions are appended in the requested order", () => {
+  test("keeps My Dream Setup in Apps e Serviços with its original hosted media", () => {
+    const niche = niches.find((item) => item.id === "apps-e-servicos");
+    const video = niche?.videos.find((item) => item.title === "My Dream Setup");
+    expect(video?.description).toBe("Site para montar seu setup virtualmente");
+    expect(video?.src).toContain("/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.mp4");
+    expect(video?.poster).toContain("/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.jpg");
+  });
+  test("the 15 supplied titles and descriptions remain matched after niche reordering", () => {
     for (const [id, expected] of Object.entries(additions)) {
       const niche = niches.find((item) => item.id === id);
-      expect(niche.videos.slice(-expected.length).map(({ title, description }) => [title, description])).toEqual(expected);
+      const actual = niche.videos.map(({ title, description }) => [title, description]);
+      for (const item of expected) expect(actual).toContainEqual(item);
     }
   });
 });

@@ -13,3 +13,8 @@
 - [x] Upload the 124 original files from both ZIPs, with matching niche/position pointers.
 - [x] Replace the eight niches, append the 15 supplied videos and reuse assets for the three engagement highlights.
 - [x] Verify all 66 video/cover pairs, unchanged texts, on-demand playback and single active player without publishing.
+
+# Sam’s Club engagement highlight
+- [x] Upload the original Sam’s Club video and cover without modification.
+- [x] Replace only the center engagement highlight and keep My Dream Setup in Apps e Serviços.
+- [x] Verify media integrity, mobile single-line metrics, playback and existing tests without publishing.

@@ -2620,9 +2620,9 @@ iframe[src*="lovable.dev/badge"] {
     margin-top: 10px;
   }
   .home-editorial .editorial-engagement .mt-4 p:first-child {
-    font-size: 17px;
+    font-size: clamp(13px, 4.15vw, 17px);
     line-height: 1.15;
-    white-space: normal;
+    white-space: nowrap;
     overflow-wrap: normal;
   }
   .home-editorial .editorial-engagement .mt-4 p:last-child {

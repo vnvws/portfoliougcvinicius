@@ -39,8 +39,8 @@ import feedback14 from "@/assets/feedbacks/14.png.asset.json";
 import feedback15 from "@/assets/feedbacks/15.png.asset.json";
 import engagementHolaSim from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.mp4.asset.json";
 import engagementHolaSimPoster from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.jpg.asset.json";
-import engagementSetup from "@/assets/videos/apps-e-servicos/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.mp4.asset.json";
-import engagementSetupPoster from "@/assets/videos/apps-e-servicos/06-my-dream-setup-site-para-montar-seu-setup-virtualmente.jpg.asset.json";
+import engagementSamsClub from "@/assets/videos/resultados/sams-club-2-milhoes.mp4.asset.json";
+import engagementSamsClubPoster from "@/assets/videos/resultados/sams-club-2-milhoes.jpg.asset.json";
 import engagementRadnaq from "@/assets/videos/automotivo/03-radnaq-automotive-espuma-para-limpeza-de-estofados.mp4.asset.json";
 import engagementRadnaqPoster from "@/assets/videos/automotivo/03-radnaq-automotive-espuma-para-limpeza-de-estofados.jpg.asset.json";
 const InvestmentSection = lazy(() => import("@/components/site/InvestmentSection"));
@@ -526,19 +526,25 @@ function EngagementSection() {
       src: engagementHolaSim.url,
       poster: engagementHolaSimPoster.url,
       views: 122,
+      viewsSuffix: " mil",
       platform: "Instagram",
+      altText: "Vídeo UGC com mais de 122 mil views no Instagram por Vinícius Araújo",
     },
     {
-      src: engagementSetup.url,
-      poster: engagementSetupPoster.url,
-      views: 190,
-      platform: "TikTok",
+      src: engagementSamsClub.url,
+      poster: engagementSamsClubPoster.url,
+      views: 2,
+      viewsSuffix: " milhões",
+      platform: "Instagram",
+      altText: "Vídeo UGC com mais de 2 milhões de views no Instagram por Vinícius Araújo",
     },
     {
       src: engagementRadnaq.url,
       poster: engagementRadnaqPoster.url,
       views: 420,
+      viewsSuffix: " mil",
       platform: "TikTok",
+      altText: "Vídeo UGC com mais de 420 mil views no TikTok por Vinícius Araújo",
     },
   ];
 
@@ -568,12 +574,12 @@ function EngagementSection() {
                   <InlineVideo
                     src={video.src}
                     poster={video.poster}
-                    altText={`Vídeo UGC com mais de ${video.views} mil views no ${video.platform} por Vinícius Araújo`}
+                    altText={video.altText}
                   />
                 </div>
                 <div className="mt-4 text-center font-display uppercase">
                   <p className="text-[24px] max-[767px]:text-[30px] font-black tracking-tighter text-forest leading-none">
-                    +De <CountUp end={video.views} suffix=" mil" />
+                    +De <CountUp end={video.views} suffix={video.viewsSuffix} />
                   </p>
                   <p className="mt-1 text-[12px] max-[767px]:text-[14px] font-bold tracking-widest text-forest/50">
                     views no {video.platform}
