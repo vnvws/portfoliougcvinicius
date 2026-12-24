@@ -37,7 +37,7 @@ export function InlineVideo({
   const ref = useRef<HTMLVideoElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const { activeVideoSrc, setActiveVideoSrc } = useVideoControl();
-  
+
   // Estados para controle de montagem e interação
   const [inView, setInView] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -48,7 +48,7 @@ export function InlineVideo({
   const videoKey = youtubeId || src || "";
 
   const isPlaying = activeVideoSrc === videoKey;
-  
+
   // Se pararmos de estar "inView", garantimos que o player seja resetado
   // Isso ajuda a liberar memória no mobile
   useEffect(() => {
@@ -103,7 +103,7 @@ export function InlineVideo({
               title="YouTube video player"
               allow="autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               className="absolute inset-0 h-full w-full border-0"
-              style={{ pointerEvents: 'auto' }}
+              style={{ pointerEvents: "auto" }}
               sandbox="allow-forms allow-scripts allow-same-origin allow-presentation allow-popups"
               // @ts-ignore
               playsinline="true"
@@ -129,8 +129,8 @@ export function InlineVideo({
       ) : (
         /* Facade (Thumbnail + Play Button) */
         <div className="absolute inset-0 cursor-none">
-          {(youtubeThumbnail && !hasError) ? (
-            <img 
+          {youtubeThumbnail && !hasError ? (
+            <img
               src={youtubeThumbnail}
               alt={altText || "Vídeo UGC por Vinícius Araújo"}
               width={1280}
@@ -140,31 +140,33 @@ export function InlineVideo({
               className="h-full w-full object-cover"
               onError={(e) => {
                 const target = e.currentTarget;
-                if (isYouTube && target.src.includes('maxresdefault')) {
+                if (isYouTube && target.src.includes("maxresdefault")) {
                   target.src = `https://i.ytimg.com/vi/${youtubeId}/hq720.jpg`;
-                } else if (isYouTube && target.src.includes('hq720')) {
+                } else if (isYouTube && target.src.includes("hq720")) {
                   target.src = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
                 } else {
                   setHasError(true);
                 }
               }}
             />
-          ) : !isYouTube && (
-            <div className="h-full w-full bg-ink flex items-center justify-center">
-              <span className="text-neon/20 text-[8px] tracking-widest uppercase">Carregando...</span>
-            </div>
+          ) : (
+            !isYouTube && (
+              <div className="h-full w-full bg-ink flex items-center justify-center">
+                <span className="text-neon/20 text-[8px] tracking-widest uppercase">Carregando...</span>
+              </div>
+            )
           )}
-          
+
           {/* Overlay de Play */}
           <div className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors hover:bg-black/0">
             <span
               className="editorial-play-btn flex items-center justify-center rounded-full transition-transform duration-300"
               style={{
-                height: iconSize * 2.8,
-                width: iconSize * 2.8,
+                height: iconSize * 1.8,
+                width: iconSize * 1.8,
               }}
             >
-              <Play size={iconSize} strokeWidth={2.4} className="ml-1" />
+              <Play size={iconSize * 0.7} strokeWidth={2.4} className="ml-0.5" />
             </span>
           </div>
         </div>
@@ -242,7 +244,7 @@ function VideoLightbox({
             title="YouTube video player"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
             allowFullScreen
-            {...{ webkitallowfullscreen: "true", mozallowfullscreen: "true" } as any}
+            {...({ webkitallowfullscreen: "true", mozallowfullscreen: "true" } as any)}
             className="aspect-[9/16] max-h-[80vh] w-full rounded-lg md:w-auto border-0"
           />
         ) : (
