@@ -403,10 +403,7 @@ function Hero() {
         <span className="editorial-cover-rec">● gravando</span>
         <h1 className="editorial-cover-name" aria-label="Vinícius Araújo">
           <span className="editorial-cover-first">vinícius</span>
-          <span
-            className="editorial-cover-last editorial-brush editorial-serif"
-            style={{ color: "#fff", textTransform: "none" }}
-          >
+          <span className="editorial-cover-last editorial-brush editorial-serif" style={{ textTransform: "none" }}>
             Araújo
           </span>
         </h1>
