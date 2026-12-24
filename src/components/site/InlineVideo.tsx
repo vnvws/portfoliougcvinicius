@@ -118,6 +118,7 @@ export function InlineVideo({
             loop
             playsInline
             autoPlay
+            controls
             preload="none"
             disablePictureInPicture
             controlsList="nodownload"

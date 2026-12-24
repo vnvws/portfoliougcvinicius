@@ -112,13 +112,21 @@ import modaMinimalJeans from "@/assets/videos/moda-minimal-club-jeans.mp4.asset.
 // @ts-ignore
 import modaStripMe from "@/assets/videos/moda-strip-me.mp4.asset.json";
 // @ts-ignore
-import viagensHolasim from "@/assets/videos/viagens-holasim.mp4.asset.json";
+import viagensHolasim from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.mp4.asset.json";
 // @ts-ignore
-import viagensAirbnbContainer from "@/assets/videos/viagens-airbnb-container.mov.asset.json";
+import viagensHolasimPoster from "@/assets/videos/viagens/01-holasim-e-sim-internacional-em-uma-roadtrip-pela-europa.jpg.asset.json";
 // @ts-ignore
-import viagensAirbnbBa from "@/assets/videos/viagens-airbnb-buenos-aires.mp4.asset.json";
+import viagensAirbnbContainer from "@/assets/videos/viagens/02-airbnb-casa-container-em-interlagos.mp4.asset.json";
 // @ts-ignore
-import viagensPicnic from "@/assets/videos/viagens-picnic.mp4.asset.json";
+import viagensAirbnbContainerPoster from "@/assets/videos/viagens/02-airbnb-casa-container-em-interlagos.jpg.asset.json";
+// @ts-ignore
+import viagensAirbnbBa from "@/assets/videos/viagens/03-airbnb-apartamento-de-luxo-em-buenos-aires.mp4.asset.json";
+// @ts-ignore
+import viagensAirbnbBaPoster from "@/assets/videos/viagens/03-airbnb-apartamento-de-luxo-em-buenos-aires.jpg.asset.json";
+// @ts-ignore
+import viagensPicnic from "@/assets/videos/viagens/04-picnic-cartao-de-credito-internacional-na-argentina.mp4.asset.json";
+// @ts-ignore
+import viagensPicnicPoster from "@/assets/videos/viagens/04-picnic-cartao-de-credito-internacional-na-argentina.jpg.asset.json";
 // @ts-ignore
 import youtubeDiffy from "@/assets/videos/youtube-diffy.mp4.asset.json";
 // @ts-ignore
@@ -203,6 +211,10 @@ const vg1 = viagensHolasim as unknown as Asset;
 const vg2 = viagensAirbnbContainer as unknown as Asset;
 const vg3 = viagensAirbnbBa as unknown as Asset;
 const vg4 = viagensPicnic as unknown as Asset;
+const vgPoster1 = viagensHolasimPoster as unknown as Asset;
+const vgPoster2 = viagensAirbnbContainerPoster as unknown as Asset;
+const vgPoster3 = viagensAirbnbBaPoster as unknown as Asset;
+const vgPoster4 = viagensPicnicPoster as unknown as Asset;
 const yt1 = youtubeDiffy as unknown as Asset;
 const yt2 = youtubeRdc as unknown as Asset;
 const yt3 = youtubeManclub as unknown as Asset;
@@ -341,25 +353,29 @@ export const niches: Niche[] = [
       {
         title: "HolaSim",
         description: "E-Sim internacional em uma roadtrip pela Europa",
-        youtubeUrl: "https://youtube.com/shorts/bePfSKXFfME",
+        src: vg1.url,
+        poster: vgPoster1.url,
         label: "9:16"
       },
       {
         title: "Airbnb",
         description: "Casa container em Interlagos",
-        youtubeUrl: "https://youtube.com/shorts/a-xfNnSMIDA",
+        src: vg2.url,
+        poster: vgPoster2.url,
         label: "9:16"
       },
       {
         title: "Airbnb",
         description: "Apartamento de luxo em Buenos Aires",
-        youtubeUrl: "https://youtube.com/shorts/1QUie9sqrV8",
+        src: vg3.url,
+        poster: vgPoster3.url,
         label: "9:16"
       },
       {
         title: "Picnic",
         description: "Cartão de crédito internacional na Argentina",
-        youtubeUrl: "https://youtube.com/shorts/mbAqzvSo6dE",
+        src: vg4.url,
+        poster: vgPoster4.url,
         label: "9:16"
       }
     ],
