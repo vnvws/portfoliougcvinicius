@@ -32,6 +32,11 @@ import feedback7 from "@/assets/feedbacks/7.png.asset.json";
 import feedback8 from "@/assets/feedbacks/8.png.asset.json";
 import feedback9 from "@/assets/feedbacks/9.png.asset.json";
 import feedback10 from "@/assets/feedbacks/10.png.asset.json";
+import feedback11 from "@/assets/feedbacks/11.png.asset.json";
+import feedback12 from "@/assets/feedbacks/12.png.asset.json";
+import feedback13 from "@/assets/feedbacks/13.png.asset.json";
+import feedback14 from "@/assets/feedbacks/14.png.asset.json";
+import feedback15 from "@/assets/feedbacks/15.png.asset.json";
 const InvestmentSection = lazy(() => import("@/components/site/InvestmentSection"));
 const PackageSection = lazy(() => import("@/components/site/PackageSection"));
 const ContactSection = lazy(() => import("@/components/site/ContactSection"));
@@ -585,6 +590,11 @@ function FeedbackSection() {
     feedback8,
     feedback9,
     feedback10,
+    feedback11,
+    feedback12,
+    feedback13,
+    feedback14,
+    feedback15,
   ];
 
   return (
@@ -601,6 +611,7 @@ function FeedbackSection() {
           style={{
             transform: "translate3d(0, 0, 0)",
             WebkitTransform: "translate3d(0, 0, 0)",
+            animationDuration: "60s",
           }}
           onMouseEnter={(e) => {
             if (window.matchMedia("(pointer: fine)").matches) {
@@ -624,7 +635,7 @@ function FeedbackSection() {
 }
 
 // Feedback images are 1080x864 screenshots; crop to the text area (x 150-930, y 233-bottom).
-const FEEDBACK_CROP_BOTTOM = [690, 575, 673, 666, 673, 611, 594, 673, 705, 650];
+const FEEDBACK_CROP_BOTTOM = [690, 575, 673, 666, 673, 611, 594, 673, 705, 650, 593, 593, 656, 600, 649];
 
 function FeedbackCard({ src, index }: { src: string; index: number }) {
   const left = 150,
