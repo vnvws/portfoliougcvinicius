@@ -502,7 +502,7 @@ function CountUp({
       const step = (timestamp: number) => {
         if (!startTimestamp) startTimestamp = timestamp;
         const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        setCount(Math.floor(progress * end));
+        setCount(suffix === " milhões" ? progress * end : Math.floor(progress * end));
         if (progress < 1) {
           window.requestAnimationFrame(step);
         }
@@ -514,11 +514,15 @@ function CountUp({
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {count.toLocaleString("pt-BR")}
-      {suffix}
+      {suffix === " milhões" ? formatMillions(count) : count.toLocaleString("pt-BR") + suffix}
     </span>
   );
 }
+
+const formatMillions = (n: number) =>
+  n < 1
+    ? Math.max(1, Math.floor(n * 1000)) + " mil"
+    : (Math.floor(n * 10) / 10).toLocaleString("pt-BR") + (n < 2 ? " milhão" : " milhões");
 
 function EngagementSection() {
   const engagementVideos = [
@@ -571,11 +575,7 @@ function EngagementSection() {
                     border: "1px solid rgba(125, 255, 0, 0.2)",
                   }}
                 >
-                  <InlineVideo
-                    src={video.src}
-                    poster={video.poster}
-                    altText={video.altText}
-                  />
+                  <InlineVideo src={video.src} poster={video.poster} altText={video.altText} />
                 </div>
                 <div className="mt-4 text-center font-display uppercase">
                   <p className="text-[24px] max-[767px]:text-[30px] font-black tracking-tighter text-forest leading-none">
