@@ -98,7 +98,7 @@ import moda8Poster from "@/assets/videos/moda/08-strip-me-camisetas-com-estampas
 import moda9 from "@/assets/videos/moda/09-doct-calcas-cargo-indispensaveis.mp4.asset.json";
 import moda9Poster from "@/assets/videos/moda/09-doct-calcas-cargo-indispensaveis.jpg.asset.json";
 import moda10 from "@/assets/videos/moda/10-drip-street-air-jordan-4.mp4.asset.json";
-import moda10Poster from "@/assets/videos/moda/10-drip-street-air-jordan-4.jpg.asset.json";
+import moda10Poster from "@/assets/videos/moda/drip-street-capa-nova.jpg.asset.json";
 import moda11 from "@/assets/videos/moda/11-rainha-o-tenis-perfeito-para-treinar.mp4.asset.json";
 import moda11Poster from "@/assets/videos/moda/11-rainha-o-tenis-perfeito-para-treinar.jpg.asset.json";
 import tech1 from "@/assets/videos/tech/01-teccon-o-melhor-mouse-gamer-com-fio.mp4.asset.json";
